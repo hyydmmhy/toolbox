@@ -1,0 +1,278 @@
+[
+  {
+    "Group": "Process Hacker",
+    "Name": "Process Hacker x86",
+    "Description": "3.0.0.0（32 位，指定下载源）",
+    "FileName": "processhacker32.zip",
+    "Url": "https://imgbed.2002202.xyz/file/software/processhacker32.zip",
+    "Sha256": "a3e65d37dba02c42678284a4f6182c0af6a3d6f9694f5e139aa086439933375e",
+    "EntryPath": "ProcessHacker.exe",
+    "OfficialPage": "https://github.com/BlackINT3/OpenArk"
+  },
+  {
+    "Group": "Process Hacker",
+    "Name": "Process Hacker x64",
+    "Description": "3.0.0.0（64 位，指定下载源）",
+    "FileName": "processhacker64.zip",
+    "Url": "https://imgbed.2002202.xyz/file/software/processhacker64.zip",
+    "Sha256": "7030981f6c0ccb58200fc16f90079e5c1cff4a03cebf7a1e59261e12fdcd0445",
+    "EntryPath": "ProcessHacker.exe",
+    "OfficialPage": "https://github.com/BlackINT3/OpenArk"
+  },
+  {
+    "Group": "WinDbg",
+    "Name": "WinDbg x86",
+    "Description": "6.3.9600.17200（32 位，指定下载源）",
+    "FileName": "Windbg32.zip",
+    "Url": "https://imgbed.2002202.xyz/file/software/Windbg32.zip",
+    "Sha256": "cad21ee695d3d61f71d3a584219ce51c17fa59bcd6806accdfc881804aa597ca",
+    "EntryPath": "windbg.exe",
+    "OfficialPage": "https://github.com/BlackINT3/OpenArk"
+  },
+  {
+    "Group": "WinDbg",
+    "Name": "WinDbg x64",
+    "Description": "6.3.9600.17200（64 位，指定下载源）",
+    "FileName": "Windbg64.zip",
+    "Url": "https://imgbed.2002202.xyz/file/software/Windbg64.zip",
+    "Sha256": "807b1ef7c79062b83c820f6db9d33376533ef4abcecca822acd0d9d4b7c391d7",
+    "EntryPath": "windbg.exe",
+    "OfficialPage": "https://github.com/BlackINT3/OpenArk"
+  },
+  {
+    "Group": "Sysinternals",
+    "Name": "Process Explorer",
+    "Description": "17.06（包含 x86 / x64 / ARM64，指定下载源）",
+    "FileName": "ProcessExplorer.zip",
+    "Url": "https://imgbed.2002202.xyz/file/software/ProcessExplorer.zip",
+    "Sha256": "9a09dfaff1eeddc9a8dcecb73adcfc73fcbe21a6a15ab6213adb73072857e3a8",
+    "OfficialPage": "https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer"
+  },
+  {
+    "Group": "Sysinternals",
+    "Name": "DebugView",
+    "Description": "5.02（包含 x86 / x64 / ARM64，指定下载源）",
+    "FileName": "DebugView.zip",
+    "Url": "https://imgbed.2002202.xyz/file/software/DebugView.zip",
+    "Sha256": "971a05a02810f21dca5097b28d0e313f290eb0767d05418842fc45203ca18876",
+    "EntryPath": "dbgview64.exe",
+    "OfficialPage": "https://learn.microsoft.com/en-us/sysinternals/downloads/debugview"
+  },
+  {
+    "Group": "Resource Hacker",
+    "Name": "Resource Hacker",
+    "Description": "5.0.42.308（指定下载源）",
+    "FileName": "ResourceHacker.zip",
+    "Url": "https://imgbed.2002202.xyz/file/software/ResourceHacker.zip",
+    "Sha256": "b82d2e1ad4d458cd55cc7e910d038602d496d880028f8c3140493c9a0b38c2d2",
+    "EntryPath": "ResourceHacker.exe",
+    "OfficialPage": "https://www.angusj.com/resourcehacker/"
+  },
+  {
+    "Group": "ContextMenuManager",
+    "Name": "ContextMenuManager",
+    "Description": "3.3.3.1（独立 EXE，指定下载源）",
+    "FileName": "ContextMenuManager.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/ContextMenuManager.exe",
+    "Sha256": "1352c2222d2d28dd1a8824334f16c0676dfe88cd7211de873ec9b125f6782ec7",
+    "OfficialPage": "https://github.com/BluePointLilac/ContextMenuManager/releases/tag/3.3.3.1"
+  },
+  {
+    "Group": "Spy++",
+    "Name": "Spy++",
+    "Description": "10.0.30319.1（包含 32 位与 64 位，指定下载源）",
+    "FileName": "Spyxx.zip",
+    "Url": "https://imgbed.2002202.xyz/file/software/Spyxx.zip",
+    "Sha256": "1e28694dfa3adcbaaee76c8690ff349e608d98c89e03f6121ea067030f0590db"
+  },
+  {
+    "Group": "OpenHashTab",
+    "Name": "OpenHashTab x64",
+    "Description": "3.2.0.0（x64，MSI 安装包，指定下载源）",
+    "FileName": "OpenHashTab_Machine_x64.msi",
+    "Url": "https://imgbed.2002202.xyz/file/software/OpenHashTab_Machine_x64.msi",
+    "Sha256": "568f7c76a42f56552127bcc9ade9a5b2f54f885fe5b47a16c58d9dcded46ee60"
+  },
+  {
+    "Group": "OpenHashTab",
+    "Name": "OpenHashTab x86",
+    "Description": "3.2.0.0（x86，MSI 安装包，指定下载源）",
+    "FileName": "OpenHashTab_Machine_x86.msi",
+    "Url": "https://imgbed.2002202.xyz/file/software/OpenHashTab_Machine_x86.msi",
+    "Sha256": "f342ad17b01a1e84df244e6dfe8db7f5214fd47855d19ee95ea0bd7263c18990"
+  },
+  {
+    "Group": "Sysinternals",
+    "Name": "Autoruns",
+    "Description": "14.31（包含 x86 / x64 / ARM64，指定下载源）",
+    "FileName": "Autoruns.zip",
+    "Url": "https://imgbed.2002202.xyz/file/software/Autoruns.zip",
+    "Sha256": "156bf639b86720ef97b2c615267a3ca57a13d5ff4809fe6bb81e55c7b47ada79"
+  },
+  {
+    "Group": "Fiddler",
+    "Name": "Fiddler2",
+    "Description": "2.6.2.3（绿色版，指定下载源）",
+    "FileName": "Fiddler2.zip",
+    "EntryPath": "Fiddler.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/Fiddler2.zip",
+    "Sha256": "d3a62b32ad6a754f0f32a0e59eb4750c13c1267e5844fbbc1a2b3d9e2de411e1"
+  },
+  {
+    "Group": "Fiddler",
+    "Name": "Fiddler4",
+    "Description": "5.0.20194.41348（绿色版，指定下载源）",
+    "FileName": "Fiddler4.zip",
+    "EntryPath": "Fiddler.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/Fiddler4.zip",
+    "Sha256": "e269c7c0135194397a89a210ebcbc856e9729d8a63870f9adbf93bbad67a4257"
+  },
+  {
+    "Group": "7-Zip",
+    "Name": "7-Zip x86",
+    "Description": "24.07（32 位安装包，指定下载源）",
+    "FileName": "7z2407.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/7z2407.exe",
+    "Sha256": "151261d221ba0f6120c7f16700ab0724b92ff3230f05a89ef15dbcd8198678bb"
+  },
+  {
+    "Group": "7-Zip",
+    "Name": "7-Zip x64",
+    "Description": "24.07（64 位安装包，指定下载源）",
+    "FileName": "7z2407-x64.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/7z2407-x64.exe",
+    "Sha256": "ad12cec3a3957ff73a689e0d65a05b6328c80fd76336a1b1a6285335f8dab1ba"
+  },
+  {
+    "Group": "Notepad++",
+    "Name": "Notepad++ x86",
+    "Description": "8.6.9（32 位安装包，指定下载源）",
+    "FileName": "npp.8.6.9.Installer.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/npp.8.6.9.Installer.exe",
+    "Sha256": "5de8b54409e62ec2ab2ca37635a50059a846e73de80f6e07967acf70ecaec406"
+  },
+  {
+    "Group": "Notepad++",
+    "Name": "Notepad++ x64",
+    "Description": "8.8.3（64 位安装包，指定下载源）",
+    "FileName": "npp.8.8.3.Installer.x64.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/npp.8.8.3.Installer.x64.exe",
+    "Sha256": "7094a07167648628e47249a16d9d6db922e5aa1255ac4322a2e4900d233372dd"
+  },
+  {
+    "Group": "Everything",
+    "Name": "Everything x64",
+    "Description": "1.4.1.1032（64 位安装包，指定下载源）",
+    "FileName": "Everything-1.4.1.1032.x64-Setup.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/Everything-1.4.1.1032.x64-Setup.exe",
+    "Sha256": "c42efad041d4c0bb4d4ac97ae7cbe89f153ec1fe078772392e749c7f5d5282d3"
+  },
+  {
+    "Group": "Everything",
+    "Name": "Everything x86",
+    "Description": "1.4.1.1032（32 位安装包，指定下载源）",
+    "FileName": "Everything-1.4.1.1032.x86-Setup.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/Everything-1.4.1.1032.x86-Setup.exe",
+    "Sha256": "781a31b440045219752a1bb40fbd204b1d96964d4bf56af01b18e3d549b037aa"
+  },
+  {
+    "Group": "SwitchHosts",
+    "Name": "SwitchHosts",
+    "Description": "绿色版（指定下载源）",
+    "FileName": "SwitchHosts.zip",
+    "EntryPath": "SwitchHosts.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/SwitchHosts.zip",
+    "Sha256": "33eff97e8d603987eefb162a22e15b06fef2d23c097fb53751fc435d366fc0d8"
+  },
+  {
+    "Group": "WinRAR",
+    "Name": "WinRAR x86",
+    "Description": "7.00（32 位安装包，指定下载源）",
+    "FileName": "winrar-x32-700scp.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/winrar-x32-700scp.exe",
+    "Sha256": "6643cda5402aac670589710509b52f089a5e6161c5434893ea48988be08553d5"
+  },
+  {
+    "Group": "WinRAR",
+    "Name": "WinRAR x64",
+    "Description": "7.00（64 位安装包，指定下载源）",
+    "FileName": "winrar-x64-700scp.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/winrar-x64-700scp.exe",
+    "Sha256": "902098ca985b2e6703cfc53bdb0a41d01ab461130668694742b1bb8f1d149c36"
+  },
+  {
+    "Group": "Snipaste",
+    "Name": "Snipaste x86",
+    "Description": "2.11.3（32 位绿色版，指定下载源）",
+    "FileName": "Snipaste-2.11.3-x86.zip",
+    "EntryPath": "Snipaste.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/Snipaste-2.11.3-x86.zip",
+    "Sha256": "c60d3ff47b162073bb851f509cebd29154f6a8545eca2593b437198e70beadad"
+  },
+  {
+    "Group": "Snipaste",
+    "Name": "Snipaste x64",
+    "Description": "2.11.3（64 位绿色版，指定下载源）",
+    "FileName": "Snipaste-2.11.3-x64.zip",
+    "EntryPath": "Snipaste.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/Snipaste-2.11.3-x64.zip",
+    "Sha256": "cbf572e18a79c93f9a573bbccab2ed8566141759a0c656c768932f0fedf94189"
+  },
+  {
+    "Group": "SmartContextMenu",
+    "Name": "SmartContextMenu",
+    "Description": "1.7.2（独立 EXE，指定下载源）",
+    "FileName": "SmartContextMenu.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/SmartContextMenu.exe",
+    "Sha256": "3b75d19f5e5fbd0c342f0a556a477d24368fe4c8768f1fa83bec67e833de4df9"
+  },
+  {
+    "Group": "NDM",
+    "Name": "NDM",
+    "Description": "Neat Download Manager 1.3.10.0（独立 EXE，指定下载源）",
+    "FileName": "NDM_v1.3_CHS.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/NDM_v1.3_CHS.exe",
+    "Sha256": "1431d9e8049f2e8a178b508b626f323c42e9df20d1dc287e67cca91c2ae7f791"
+  },
+  {
+    "Group": "NetSetMan",
+    "Name": "NetSetMan 网络切换",
+    "Description": "5.4.0（安装包，指定下载源）",
+    "FileName": "网络切换netsetman_setup_540.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/网络切换netsetman_setup_540.exe",
+    "Sha256": "b5bee6671ad69c41351474510a52e55ba065fcfd2b4909719b9e69bc705f71f1"
+  },
+  {
+    "Group": "Browsers",
+    "Name": "Microsoft Edge",
+    "Description": "在线安装程序（安装器版本 1.3.195.15，指定下载源）",
+    "FileName": "MicrosoftEdgeSetup.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/MicrosoftEdgeSetup.exe",
+    "Sha256": "1a8018274a4357c0e5484fbb63fdde3f6dffe123334e08ff54d75036e6b9c801"
+  },
+  {
+    "Group": "Browsers",
+    "Name": "Google Chrome",
+    "Description": "安装程序（文件版本 152.0.7933.0，指定下载源）",
+    "FileName": "ChromeSetup.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/ChromeSetup.exe",
+    "Sha256": "0ece96df2b8911ffbace4b9b70c7ffd267cc6790ca03acc0a376ea6c059f5271"
+  },
+  {
+    "Group": "LocalSend",
+    "Name": "LocalSend Android ARM64",
+    "Description": "1.18.2（Android ARM64 APK，指定下载源）",
+    "FileName": "LocalSend-1.18.2-android-arm64v8.apk",
+    "Url": "https://imgbed.2002202.xyz/file/software/LocalSend-1.18.2-android-arm64v8.apk",
+    "Sha256": "82ec3568fba2aa5295b9aae8b76f701d7a4703d86b9f8bad749472038fbaeab3"
+  },
+  {
+    "Group": "LocalSend",
+    "Name": "LocalSend Windows x64",
+    "Description": "1.18.2（Windows x64 绿色版，指定下载源）",
+    "FileName": "LocalSend-1.18.2-windows-x86-64.zip",
+    "EntryPath": "localsend_app.exe",
+    "Url": "https://imgbed.2002202.xyz/file/software/LocalSend-1.18.2-windows-x86-64.zip",
+    "Sha256": "1b1206a18250646882340ae35be1b315be88a83a431db727c267575a582bbd8e"
+  }
+]

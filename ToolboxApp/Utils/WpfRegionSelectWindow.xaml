@@ -1,0 +1,15 @@
+<Window x:Class="ToolboxApp.Utils.WpfRegionSelectWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ToolboxApp.Utils"
+        WindowStyle="None" Background="Black"
+        ShowInTaskbar="False" ResizeMode="NoResize" Cursor="Cross">
+    <Grid ClipToBounds="True" Background="Transparent">
+        <Image x:Name="ScreenImage" Stretch="Fill" IsHitTestVisible="False"/>
+        <local:RegionSelectionSurface x:Name="SelectionDrawing"/>
+        <Border Background="#D0202020" CornerRadius="4" Padding="10,6" Margin="16"
+                HorizontalAlignment="Center" VerticalAlignment="Bottom" IsHitTestVisible="False">
+            <TextBlock x:Name="HintText" Text="悬停细选界面元素，单击确认；拖动可跨屏框选，右键或 ESC 取消" Foreground="White" FontSize="12"/>
+        </Border>
+    </Grid>
+</Window>
