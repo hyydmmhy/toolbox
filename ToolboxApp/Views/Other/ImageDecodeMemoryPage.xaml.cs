@@ -8,6 +8,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
+using ToolboxApp.Utils;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 
@@ -96,7 +97,7 @@ namespace ToolboxApp.Views.Other
             var dir = TxtDirPath.Text?.Trim();
             if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir))
             {
-                MessageBox.Show("请选择有效的目录", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ThemedMessageBox.Show("请选择有效的目录", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 

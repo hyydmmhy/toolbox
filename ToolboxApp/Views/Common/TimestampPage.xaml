@@ -10,23 +10,23 @@
 
         <!-- 时间戳 -> 时间 -->
         <StackPanel Grid.Row="0" Margin="0,0,0,12">
-            <TextBlock Text="时间戳 -> 时间" Foreground="#666666" Margin="0,0,0,8"/>
-            <TextBlock Text="时间戳（秒或毫秒）" Foreground="#666666" Margin="0,0,0,4"/>
+            <TextBlock Text="时间戳 -> 时间" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,8"/>
+            <TextBlock Text="时间戳（秒或毫秒）" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,4"/>
             <TextBox x:Name="TxtTimestampInput" Height="32"
                      PreviewTextInput="NumberOnly_PreviewTextInput"/>
             <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                 <Button Content="转换成时间日期" Click="BtnToDateTime_Click"/>
                 <Button Content="当前时间戳" Margin="8,0,0,0" Click="BtnCurrentTimestamp_Click"/>
             </StackPanel>
-            <TextBlock Text="转换结果" Foreground="#666666" Margin="0,12,0,4"/>
+            <TextBlock Text="转换结果" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,12,0,4"/>
             <TextBox x:Name="TxtDateTimeOutput" Height="32" IsReadOnly="True"/>
-            <TextBlock Text="毫秒" Foreground="#666666" Margin="0,8,0,4"/>
+            <TextBlock Text="毫秒" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,8,0,4"/>
             <TextBox x:Name="TxtDateTimeMsOutput" Height="32" IsReadOnly="True"/>
         </StackPanel>
 
         <!-- 时间 -> 时间戳 -->
         <StackPanel Grid.Row="1">
-            <TextBlock Text="时间 -> 时间戳" Foreground="#666666" Margin="0,0,0,8"/>
+            <TextBlock Text="时间 -> 时间戳" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,8"/>
             <WrapPanel>
                 <StackPanel Margin="0,0,12,8">
                     <TextBlock Text="年" Margin="0,0,0,4"/>
@@ -68,9 +68,9 @@
                 <Button Content="转换成时间戳" Click="BtnToTimestamp_Click"/>
                 <Button Content="当前时间" Margin="8,0,0,0" Click="BtnCurrentTime_Click"/>
             </StackPanel>
-            <TextBlock Text="转换结果（秒，10位）" Foreground="#666666" Margin="0,12,0,4"/>
+            <TextBlock Text="转换结果（秒，10位）" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,12,0,4"/>
             <TextBox x:Name="TxtTimestampOutput" Height="32" IsReadOnly="True"/>
-            <TextBlock Text="转换结果（毫秒，13位）" Foreground="#666666" Margin="0,8,0,4"/>
+            <TextBlock Text="转换结果（毫秒，13位）" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,8,0,4"/>
             <TextBox x:Name="TxtTimestampMsOutput" Height="32" IsReadOnly="True"/>
         </StackPanel>
     </Grid>

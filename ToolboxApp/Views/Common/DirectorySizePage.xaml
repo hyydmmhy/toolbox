@@ -15,7 +15,7 @@
                 <Button x:Name="ScanBtn" Content="扫描" Padding="12,6" Click="ScanBtn_Click"/>
                 <Button x:Name="ScanBuiltinBtn" Content="扫描内置目录" Padding="12,6" Margin="8,0,0,0" Click="ScanBuiltinBtn_Click"/>
             </StackPanel>
-            <Label x:Name="StatusLabel" Foreground="Gray"/>
+            <Label x:Name="StatusLabel" Foreground="{DynamicResource ThemeTextSecondaryBrush}"/>
         </StackPanel>
 
         <DataGrid x:Name="ResultGrid">

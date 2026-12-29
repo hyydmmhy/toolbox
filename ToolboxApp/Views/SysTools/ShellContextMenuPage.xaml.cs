@@ -13,8 +13,6 @@ namespace ToolboxApp.Views.SysTools
 {
     public partial class ShellContextMenuPage : UserControl
     {
-        private static readonly Brush NormalStatusBrush = new SolidColorBrush(Color.FromRgb(0x66, 0x66, 0x66));
-        private static readonly Brush ErrorStatusBrush = new SolidColorBrush(Color.FromRgb(0xC4, 0x2B, 0x1C));
         private readonly List<ShellMenuGroupViewModel> _groups = new List<ShellMenuGroupViewModel>();
         private readonly List<ShellMenuItemViewModel> _items = new List<ShellMenuItemViewModel>();
         private bool _busy;
@@ -85,7 +83,7 @@ namespace ToolboxApp.Views.SysTools
             {
                 await Task.Run(() => Win11ClassicMenu.SetEnabled(enable));
                 ShowStatus((enable ? "已开启" : "已关闭") + " Win11 经典一级菜单", false);
-                MessageBoxResult answer = MessageBox.Show(
+                MessageBoxResult answer = ThemedMessageBox.Show(
                     "修改右键菜单样式需要重启资源管理器后生效，是否立即重启？\r\n（桌面和任务栏会短暂消失后恢复）",
                     "Win11 一级菜单", MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (answer == MessageBoxResult.Yes)
@@ -103,7 +101,7 @@ namespace ToolboxApp.Views.SysTools
             {
                 toggle.IsChecked = !enable;
                 ShowStatus("操作失败：" + ex.Message, true);
-                MessageBox.Show("修改 Win11 一级菜单失败：" + ex.Message, "右键管理", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ThemedMessageBox.Show("修改 Win11 一级菜单失败：" + ex.Message, "右键管理", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             finally
             {
@@ -137,7 +135,7 @@ namespace ToolboxApp.Views.SysTools
             {
                 item.IsEnabled = !enable;
                 ShowStatus("操作失败：" + ex.Message, true);
-                MessageBox.Show("修改右键菜单失败：" + ex.Message, "右键管理", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ThemedMessageBox.Show("修改右键菜单失败：" + ex.Message, "右键管理", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             finally
             {
@@ -156,7 +154,7 @@ namespace ToolboxApp.Views.SysTools
         private void ShowStatus(string text, bool error)
         {
             StatusText.Text = text;
-            StatusText.Foreground = error ? ErrorStatusBrush : NormalStatusBrush;
+            StatusText.SetResourceReference(TextBlock.ForegroundProperty, error ? "ThemeDangerBrush" : "ThemeTextSecondaryBrush");
             StatusText.Visibility = Visibility.Visible;
         }
     }

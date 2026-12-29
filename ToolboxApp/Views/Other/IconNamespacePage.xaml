@@ -1,0 +1,145 @@
+<UserControl x:Class="ToolboxApp.Views.Other.IconNamespacePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Padding="16">
+    <UserControl.Resources>
+        <Style x:Key="IconListItem" TargetType="ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="16,9"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Bd" Background="Transparent" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ThemeRowHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentLightBrush}"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsSelected" Value="True"/>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ThemeSelectedStrongBrush}"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="IconList" TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource IconListItem}"/>
+        </Style>
+        <Style x:Key="ActionButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Margin" Value="0,0,8,4"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </UserControl.Resources>
+
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Foreground="{DynamicResource ThemeTextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"
+                       Text="管理「此电脑」和资源管理器侧边栏中的第三方软件图标（Namespace 注册表项）。删除后需重启资源管理器生效，建议删除前先备份为 .reg 文件。"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <Button x:Name="BtnRefresh" Content="刷新" Click="Refresh_Click" Padding="12,5"/>
+                <Button x:Name="BtnRestartExplorer" Content="重启资源管理器" Click="RestartExplorer_Click"
+                        Padding="12,5" Margin="8,0,0,0"/>
+            </StackPanel>
+        </StackPanel>
+
+        <TextBlock x:Name="StatusText" DockPanel.Dock="Bottom" Foreground="{DynamicResource ThemeTextSecondaryBrush}" TextWrapping="Wrap"
+                   Margin="2,8,0,0" Visibility="Collapsed"/>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 位置切换：列表与操作按钮共用，仅切换数据源 -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal">
+                <RadioButton x:Name="TabThisPc" Content="此电脑" GroupName="NamespaceTabs"
+                             Style="{StaticResource TabBarButton}" IsChecked="True" Checked="Tab_Checked"/>
+                <RadioButton x:Name="TabSidebar" Content="资源管理器侧边栏" GroupName="NamespaceTabs"
+                             Style="{StaticResource TabBarButton}" Checked="Tab_Checked" Margin="4,0,0,0"/>
+            </StackPanel>
+
+            <Border Grid.Row="1" Background="{DynamicResource ThemeSurfaceBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1" CornerRadius="6">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="1"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="1"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Margin="16,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Image x:Name="HeaderIcon" Width="28" Height="28" VerticalAlignment="Center"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="HeaderTitle" FontSize="14" FontWeight="SemiBold" Text="此电脑"/>
+                            <TextBlock x:Name="HeaderDescription" FontSize="12" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,2,0,0"
+                                       Text="显示在「此电脑」中的第三方软件图标"/>
+                        </StackPanel>
+                    </Grid>
+                    <Border Grid.Row="1" Height="1" Background="{DynamicResource ThemeSeparatorBrush}"/>
+
+                    <Grid Grid.Row="2">
+                        <ListBox x:Name="IconList" Style="{StaticResource IconList}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ToolTip="{Binding RegistryPath}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image Source="{Binding Icon}" Width="24" Height="24" Margin="0,0,10,0"
+                                               VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                                <Border Background="{DynamicResource ThemeTagBackgroundBrush}" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
+                                                    <TextBlock Text="{Binding SourceTag}" FontSize="11" Foreground="{DynamicResource ThemeTagForegroundBrush}"/>
+                                                </Border>
+                                                <TextBlock Text="{Binding SubKeyName}" FontSize="11" Foreground="{DynamicResource ThemeTextMutedBrush}"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock x:Name="EmptyText" Text="未找到图标" Foreground="{DynamicResource ThemeTextMutedBrush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                    </Grid>
+
+                    <Border Grid.Row="3" Height="1" Background="{DynamicResource ThemeSeparatorBrush}"/>
+                    <WrapPanel Grid.Row="4" Margin="12,8,12,4">
+                        <Button Content="删除选中" Click="DeleteSelected_Click" Style="{StaticResource ActionButton}"/>
+                        <Button Content="删除全部" Click="DeleteAll_Click" Style="{StaticResource ActionButton}"/>
+                        <Button Content="备份选中" Click="BackupSelected_Click"
+                                Style="{StaticResource ActionButton}"/>
+                        <Button Content="备份全部" Click="BackupAll_Click"
+                                Style="{StaticResource ActionButton}"/>
+                    </WrapPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -62,9 +62,7 @@ namespace ToolboxApp.Views.Other
             var running = SysMenuService.IsRunning;
             BtnToggle.Content = running ? "停用" : "启用";
             TxtStatus.Text = running ? "运行中" : "已停止";
-            StatusIndicator.Fill = running
-                ? new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0x78, 0xD4))
-                : new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x99, 0x99, 0x99));
+            StatusIndicator.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, running ? "AccentBrush" : "ThemeTextMutedBrush");
         }
     }
 }

@@ -47,7 +47,7 @@ namespace ToolboxApp.Views.Other
             var command = TxtCommand.Text.Trim();
             if (string.IsNullOrEmpty(command))
             {
-                MessageBox.Show("请输入 cURL 命令", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ThemedMessageBox.Show("请输入 cURL 命令", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -190,7 +190,7 @@ namespace ToolboxApp.Views.Other
         {
             if (string.IsNullOrEmpty(TxtResponse.Text))
             {
-                MessageBox.Show("没有可复制内容", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ThemedMessageBox.Show("没有可复制内容", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             if (!await ClipboardHelper.SetTextAsync(TxtResponse.Text))
@@ -205,7 +205,7 @@ namespace ToolboxApp.Views.Other
         {
             if (_lastBinaryBody == null || _lastBinaryBody.Length == 0)
             {
-                MessageBox.Show("没有可保存的响应体", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ThemedMessageBox.Show("没有可保存的响应体", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             var dlg = new Microsoft.Win32.SaveFileDialog
@@ -223,7 +223,7 @@ namespace ToolboxApp.Views.Other
             }
             catch (Exception ex)
             {
-                MessageBox.Show("保存失败: " + ex.Message, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                ThemedMessageBox.Show("保存失败: " + ex.Message, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

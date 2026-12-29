@@ -132,7 +132,7 @@ namespace ToolboxApp.Views.Other
             OptimizeBtn.IsEnabled = false;
             RefreshBtn.IsEnabled = false;
             StatusText.Text = "执行中...";
-            StatusText.Foreground = new SolidColorBrush(Color.FromRgb(0x88, 0x88, 0x88));
+            StatusText.SetResourceReference(TextBlock.ForegroundProperty, "ThemeTextMutedBrush");
 
             Task.Run(() =>
             {
@@ -168,11 +168,11 @@ namespace ToolboxApp.Views.Other
                     freed = delta > 0 ? delta : 0;
                     _lastRecovered = (ulong)freed;
 
-                    ReportDone("已回收 " + FormatBytes((ulong)freed), Color.FromRgb(0x00, 0xA8, 0x70));
+                    ReportDone("已回收 " + FormatBytes((ulong)freed), "ThemeSuccessBrush");
                 }
                 catch
                 {
-                    ReportDone("失败", Colors.Red);
+                    ReportDone("失败", "ThemeDangerBrush");
                 }
                 finally
                 {
@@ -275,13 +275,13 @@ namespace ToolboxApp.Views.Other
             catch { return false; }
         }
 
-        private void ReportDone(string text, Color color)
+        private void ReportDone(string text, string brushKey)
         {
             RunOnUi(() =>
             {
                 if (StatusText == null) return;
                 StatusText.Text = text;
-                StatusText.Foreground = new SolidColorBrush(color);
+                StatusText.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
             });
         }
 

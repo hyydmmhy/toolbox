@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Padding="16">
     <DockPanel>
-        <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="#666666" Margin="0,0,0,12">
+        <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,12">
             使用本地 PP-OCRv4 模型（OnnxRuntime 推理，无网络依赖）。首次运行会自动下载模型（约 14 MB，后台下载不卡界面），之后直接复用缓存。支持从剪贴板粘贴截图或选择本地图片文件。
         </TextBlock>
 
@@ -17,13 +17,13 @@
             <Button Content="复制结果" Margin="8,0,0,0" Click="BtnCopyResult_Click"/>
         </StackPanel>
 
-        <TextBlock x:Name="LblStatus" DockPanel.Dock="Top" Margin="0,0,0,8" Foreground="#666666"
+        <TextBlock x:Name="LblStatus" DockPanel.Dock="Top" Margin="0,0,0,8" Foreground="{DynamicResource ThemeTextSecondaryBrush}"
                    Text="就绪"/>
 
-        <TextBlock DockPanel.Dock="Top" Text="识别结果" Foreground="#666666" Margin="0,0,0,4"/>
+        <TextBlock DockPanel.Dock="Top" Text="识别结果" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,4"/>
 
         <TextBox x:Name="TxtResult" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
                  VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="13"
-                 Padding="6" Background="#FAFAFA" BorderBrush="#E0E0E0"/>
+                 Padding="6" Background="{DynamicResource ThemeInputReadOnlyBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}"/>
     </DockPanel>
 </UserControl>

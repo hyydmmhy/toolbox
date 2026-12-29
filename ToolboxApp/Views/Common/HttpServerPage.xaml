@@ -27,7 +27,7 @@
                           Checked="HttpsCheck_Changed" Unchecked="HttpsCheck_Changed"/>
                 <TextBox x:Name="HttpsPortBox" Text="443" Width="72" IsEnabled="False" ToolTip="HTTPS 监听端口（默认 443）"/>
                 <Button x:Name="ToggleButton" Content="启动" Margin="12,0" Click="Toggle_Click"/>
-                <TextBlock x:Name="StatusText" Text="已停止" Foreground="Gray" VerticalAlignment="Center"/>
+                <TextBlock x:Name="StatusText" Text="已停止" Foreground="{DynamicResource ThemeTextSecondaryBrush}" VerticalAlignment="Center"/>
             </WrapPanel>
 
             <TextBlock Grid.Row="2" Text="HTTP 地址" VerticalAlignment="Center" Margin="0,8,12,0"/>
@@ -48,11 +48,11 @@
                        Margin="0,8,0,0" Visibility="Collapsed">
                 <Button x:Name="TrustButton" Content="信任本机证书" Click="Trust_Click" Margin="0,0,8,0"/>
                 <Button Content="导出证书…" Click="Export_Click" Margin="0,0,12,0"/>
-                <TextBlock x:Name="CertificateStatus" Foreground="#666666" VerticalAlignment="Center"/>
+                <TextBlock x:Name="CertificateStatus" Foreground="{DynamicResource ThemeTextSecondaryBrush}" VerticalAlignment="Center"/>
             </WrapPanel>
         </Grid>
 
-        <TextBlock DockPanel.Dock="Top" Text="运行日志" Foreground="#666666" Margin="0,16,0,6"/>
+        <TextBlock DockPanel.Dock="Top" Text="运行日志" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,16,0,6"/>
         <TextBox x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
                  VerticalScrollBarVisibility="Auto"/>
     </DockPanel>

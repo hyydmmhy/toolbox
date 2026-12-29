@@ -6,14 +6,19 @@
         Icon="Resources/icons/Toolbox.ico"
         UseLayoutRounding="True" SnapsToDevicePixels="True"
         TextOptions.TextFormattingMode="Display"
-        TextOptions.TextRenderingMode="ClearType">
+        TextOptions.TextRenderingMode="ClearType"
+        Background="{DynamicResource ThemeBackgroundBrush}">
     <DockPanel>
         <!-- 顶部分类选项卡栏 -->
-        <Border DockPanel.Dock="Top" BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Background="#FAFAFA">
+        <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="0,0,0,1"
+                Background="{DynamicResource ThemeTopBarBrush}">
             <DockPanel Margin="8,0">
                 <ToggleButton x:Name="BtnTopmost" Content="📌 置顶" DockPanel.Dock="Right"
                               VerticalAlignment="Center" Padding="8,4" Margin="0,0,4,0"
                               Click="BtnTopmost_Click" Style="{StaticResource TopmostToggleButton}"/>
+                <ToggleButton x:Name="BtnTheme" Content="🌙 深色" DockPanel.Dock="Right"
+                              VerticalAlignment="Center" Padding="8,4" Margin="0,0,4,0"
+                              Click="BtnTheme_Click" Style="{StaticResource TopmostToggleButton}"/>
                 <StackPanel Orientation="Horizontal">
                 <RadioButton x:Name="TabCommon" Content="常用工具" Tag="common"
                              IsChecked="True" Click="TabButton_Click"
@@ -36,7 +41,8 @@
             </Grid.ColumnDefinitions>
 
             <!-- 左侧导航列表 -->
-            <Border Grid.Column="0" Background="White" BorderBrush="#E5E5E5" BorderThickness="0,0,1,0">
+            <Border Grid.Column="0" Background="{DynamicResource ThemeSurfaceBrush}"
+                    BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="0,0,1,0">
                 <ListBox x:Name="NavList"
                          Style="{StaticResource NavListBox}"
                          ItemContainerStyle="{StaticResource NavListBoxItem}"

@@ -156,7 +156,7 @@ namespace ToolboxApp.Views.SysTools
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"启动失败: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                ThemedMessageBox.Show($"启动失败: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -205,13 +205,13 @@ namespace ToolboxApp.Views.SysTools
                     break;
 
                 case "reboot":
-                    if (MessageBox.Show("确定要立即重启计算机吗？", "确认重启",
+                    if (ThemedMessageBox.Show("确定要立即重启计算机吗？", "确认重启",
                             MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
                         RunCmd("shutdown /r /t 0");
                     break;
 
                 case "poweroff":
-                    if (MessageBox.Show("确定要立即关闭计算机吗？", "确认关机",
+                    if (ThemedMessageBox.Show("确定要立即关闭计算机吗？", "确认关机",
                             MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
                         RunCmd("shutdown /s /t 0");
                     break;

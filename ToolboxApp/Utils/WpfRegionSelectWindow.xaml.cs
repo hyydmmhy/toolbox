@@ -31,7 +31,11 @@ namespace ToolboxApp.Utils
             WindowStartupLocation = WindowStartupLocation.Manual;
             _session.Changed += RefreshSelection;
             _session.Completed += OnCompleted;
-            SourceInitialized += (sender, args) => PositionWindow();
+            SourceInitialized += (sender, args) =>
+            {
+                PositionWindow();
+                HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(WndProc);
+            };
             Loaded += (sender, args) => { PositionWindow(); RefreshSelection(); };
             Closed += (sender, args) =>
             {
@@ -49,11 +53,24 @@ namespace ToolboxApp.Utils
                     ScreenBounds.Left, ScreenBounds.Top, ScreenBounds.Width, ScreenBounds.Height, 0x0010);
         }
 
+        // 选区锁定后点击遮罩不抢占焦点，避免遮罩窗口激活后盖住截图操作栏。
+        private IntPtr WndProc(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
+        {
+            if (message == 0x0021 && _session.IsSelectionLocked)
+            {
+                handled = true;
+                return new IntPtr(3);
+            }
+            return IntPtr.Zero;
+        }
+
         private void RefreshSelection()
         {
             SelectionDrawing.SetSelection(ScreenBounds, _session.Selection);
-            Cursor = _session.IsSelectionLocked ? Cursors.Arrow : Cursors.Cross;
+            SelectionDrawing.SetAnnotations(_session.Marks, _session.DraftMark);
+            Cursor = _session.IsSelectionLocked && !_session.IsAnnotating ? Cursors.Arrow : Cursors.Cross;
             HintText.Text = _session.IsActionBusy ? "正在处理截图；可在工具栏取消识别或关闭" :
+                _session.IsAnnotating ? "拖动鼠标绘制红色矩形标记，Ctrl+Z 撤销，右键或 ESC 退出标记" :
                 _session.IsSelectionLocked ? "双击选区或 Enter 复制图片，Ctrl+O 识别文字，右键或 R 重新框选，ESC 关闭" :
                 "悬停细选界面元素，单击确认；拖动可跨屏框选，右键或 ESC 取消";
         }
@@ -75,8 +92,13 @@ namespace ToolboxApp.Utils
                 var point = ScreenshotScreenGeometry.GetCursorPosition();
                 if (_session.IsSelectionLocked)
                 {
-                    if (!_session.IsActionBusy && e.ClickCount >= 2 && _session.Selection.Contains(point))
+                    if (_session.IsAnnotating)
+                    {
+                        if (_session.BeginMark(point) && !CaptureMouse()) _session.CancelMark();
+                    }
+                    else if (!_session.IsActionBusy && e.ClickCount >= 2 && _session.Selection.Contains(point))
                         _session.ExecuteAction(ScreenshotAction.CopyImage);
+                    _session.KeepToolbarOnTop();
                 }
                 else
                 {
@@ -90,14 +112,23 @@ namespace ToolboxApp.Utils
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
-            _session.Move(ScreenshotScreenGeometry.GetCursorPosition());
+            var point = ScreenshotScreenGeometry.GetCursorPosition();
+            if (_session.IsMarking) _session.UpdateMark(point);
+            else _session.Move(point);
             base.OnMouseMove(e);
         }
 
         protected override void OnMouseUp(MouseButtonEventArgs e)
         {
-            if (e.ChangedButton != MouseButton.Left || !_session.IsPressed) { base.OnMouseUp(e); return; }
+            if (e.ChangedButton != MouseButton.Left || (!_session.IsPressed && !_session.IsMarking)) { base.OnMouseUp(e); return; }
             // 先结束共享按下状态，再关闭窗口/释放捕获，避免跨屏误取消。
+            if (_session.IsMarking)
+            {
+                _session.EndMark(ScreenshotScreenGeometry.GetCursorPosition());
+                ReleaseMouseCapture();
+                e.Handled = true;
+                return;
+            }
             _session.End(ScreenshotScreenGeometry.GetCursorPosition());
             ReleaseMouseCapture();
             e.Handled = true;
@@ -105,7 +136,8 @@ namespace ToolboxApp.Utils
 
         protected override void OnLostMouseCapture(MouseEventArgs e)
         {
-            if (_session.IsPressed) _session.Cancel();
+            if (_session.IsMarking) _session.CancelMark();
+            else if (_session.IsPressed) _session.Cancel();
             base.OnLostMouseCapture(e);
         }
 

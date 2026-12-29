@@ -125,7 +125,7 @@ namespace ToolboxApp.Views.Common
         {
             if (_items == null || _items.Count == 0)
             {
-                MessageBox.Show("没有可复制内容", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ThemedMessageBox.Show("没有可复制内容", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -138,10 +138,10 @@ namespace ToolboxApp.Views.Common
 
             if (!await ClipboardHelper.SetTextAsync(sb.ToString()))
             {
-                MessageBox.Show("复制失败：剪贴板被其他程序占用，请稍后重试", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ThemedMessageBox.Show("复制失败：剪贴板被其他程序占用，请稍后重试", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
-            MessageBox.Show("已复制到剪切板", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+            ThemedMessageBox.Show("已复制到剪切板", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         internal static List<FileInfoItem> ScanFiles(string path)

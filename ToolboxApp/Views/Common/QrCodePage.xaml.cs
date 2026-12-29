@@ -44,13 +44,13 @@ namespace ToolboxApp.Views.Common
             var text = TxtQrContent.Text?.Trim();
             if (string.IsNullOrEmpty(text))
             {
-                MessageBox.Show("请输入二维码内容", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ThemedMessageBox.Show("请输入二维码内容", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             if (!int.TryParse(TxtQrSize.Text, out int size) || size < 50 || size > 2000)
             {
-                MessageBox.Show("大小请输入 50~2000 之间的数字", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ThemedMessageBox.Show("大小请输入 50~2000 之间的数字", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -99,7 +99,7 @@ namespace ToolboxApp.Views.Common
             }
             catch (Exception ex)
             {
-                MessageBox.Show("生成失败: " + ex.Message, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                ThemedMessageBox.Show("生成失败: " + ex.Message, "错误", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -133,7 +133,7 @@ namespace ToolboxApp.Views.Common
         {
             if (_generatedQr == null)
             {
-                MessageBox.Show("请先生成二维码", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ThemedMessageBox.Show("请先生成二维码", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -150,7 +150,7 @@ namespace ToolboxApp.Views.Common
                 {
                     encoder.Save(fs);
                 }
-                MessageBox.Show("保存成功", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+                ThemedMessageBox.Show("保存成功", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -199,14 +199,14 @@ namespace ToolboxApp.Views.Common
             {
                 if (!await ClipboardHelper.SetTextAsync(TxtDecodeResult.Text))
                 {
-                    MessageBox.Show("复制失败：剪贴板被其他程序占用，请稍后重试", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    ThemedMessageBox.Show("复制失败：剪贴板被其他程序占用，请稍后重试", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
-                MessageBox.Show("已复制到剪切板", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+                ThemedMessageBox.Show("已复制到剪切板", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
             {
-                MessageBox.Show("没有可复制内容", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ThemedMessageBox.Show("没有可复制内容", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
     }

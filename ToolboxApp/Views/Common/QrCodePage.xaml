@@ -5,13 +5,13 @@
         <!-- Tab 1: 生成二维码 -->
         <TabItem Header="生成二维码">
             <StackPanel Margin="16" MaxWidth="700">
-                <TextBlock Text="二维码内容" Foreground="#666666" Margin="0,0,0,8"/>
+                <TextBlock Text="二维码内容" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,8"/>
                 <TextBox x:Name="TxtQrContent" Height="80"
                          AcceptsReturn="True" TextWrapping="Wrap"
                          VerticalScrollBarVisibility="Auto"
                          ToolTip="输入二维码内容"/>
 
-                <TextBlock Text="二维码设置" Foreground="#666666" Margin="0,8,0,8"/>
+                <TextBlock Text="二维码设置" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,8,0,8"/>
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                         <TextBlock Text="大小" VerticalAlignment="Center" Width="80"/>
@@ -30,7 +30,7 @@
                         <Button Content="选择Logo..." Padding="12,4" Margin="12,0,0,0"
                                 Click="BtnSelectLogo_Click"/>
                         <TextBlock x:Name="TxtLogoPath" VerticalAlignment="Center" Margin="8,0,0,0"
-                                   Foreground="#999999" Text="未选择"/>
+                                   Foreground="{DynamicResource ThemeTextMutedBrush}" Text="未选择"/>
                     </StackPanel>
                 </StackPanel>
 
@@ -39,9 +39,9 @@
                     <Button Content="保存" Margin="8,0,0,0" Click="BtnSaveQr_Click"/>
                 </StackPanel>
 
-                <TextBlock Text="预览" Foreground="#666666" Margin="0,0,0,8"/>
-                <Border BorderBrush="#DDDDDD" BorderThickness="1"
-                        HorizontalAlignment="Center" Width="200" Height="200" Background="#F9F9F9">
+                <TextBlock Text="预览" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,8"/>
+                <Border BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1"
+                        HorizontalAlignment="Center" Width="200" Height="200" Background="{DynamicResource ThemeSurfaceAltBrush}">
                     <Image x:Name="ImgQrPreview" Stretch="Uniform"/>
                 </Border>
             </StackPanel>
@@ -51,21 +51,21 @@
         <TabItem Header="识别二维码">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Margin="16" MaxWidth="700">
-                    <TextBlock Text="选择图片" Foreground="#666666" Margin="0,0,0,8"/>
+                    <TextBlock Text="选择图片" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,8"/>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                         <Button Content="选择图片" Click="BtnSelectImage_Click"/>
                         <TextBlock x:Name="TxtImagePath" VerticalAlignment="Center" Margin="12,0,0,0"
-                                   Foreground="#999999" Text="未选择"/>
+                                   Foreground="{DynamicResource ThemeTextMutedBrush}" Text="未选择"/>
                     </StackPanel>
 
-                    <TextBlock Text="图片预览" Foreground="#666666" Margin="0,0,0,8"/>
-                    <Border BorderBrush="#DDDDDD" BorderThickness="1"
-                            HorizontalAlignment="Center" Width="200" Height="200" Background="#F9F9F9"
+                    <TextBlock Text="图片预览" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,8"/>
+                    <Border BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1"
+                            HorizontalAlignment="Center" Width="200" Height="200" Background="{DynamicResource ThemeSurfaceAltBrush}"
                             Margin="0,0,0,8">
                         <Image x:Name="ImgDecodePreview" Stretch="Uniform"/>
                     </Border>
 
-                    <TextBlock Text="识别结果" Foreground="#666666" Margin="0,0,0,8"/>
+                    <TextBlock Text="识别结果" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,8"/>
                     <TextBox x:Name="TxtDecodeResult"
                              IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
                              VerticalScrollBarVisibility="Auto" MinHeight="100"

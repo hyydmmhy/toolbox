@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Windows;
+using ToolboxApp.Utils;
 
 namespace ToolboxApp
 {
@@ -35,12 +36,12 @@ namespace ToolboxApp
                     Dispatcher.BeginInvoke(new Action(() =>
                     {
                         var win = MainWindow;
-                        if (win != null)
-                        {
-                            win.Show();
-                            win.WindowState = WindowState.Normal;
-                            win.Activate();
-                        }
+                        if (win == null) return;
+                        // 截图遮罩期间不响应外部唤起，避免主窗口被拉起挡住选区。
+                        if (win is MainWindow main && main.IsCaptureHideActive) return;
+                        win.Show();
+                        win.WindowState = WindowState.Normal;
+                        win.Activate();
                     }));
                 }
             });
@@ -49,6 +50,7 @@ namespace ToolboxApp
 
             base.OnStartup(e);
 
+            ThemeManager.Initialize();
             var mainWin = new MainWindow();
             MainWindow = mainWin;
 

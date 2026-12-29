@@ -15,7 +15,7 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
                 <Button x:Name="ScanBtn" Content="开始扫描" Padding="12,6" Click="ScanBtn_Click"/>
-                <Label x:Name="StatusLabel" Foreground="Gray" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                <Label x:Name="StatusLabel" Foreground="{DynamicResource ThemeTextSecondaryBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
             </StackPanel>
         </StackPanel>
 
@@ -37,7 +37,7 @@
                 <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding IsSigned}" Value="False">
-                            <Setter Property="Foreground" Value="Red"/>
+                            <Setter Property="Foreground" Value="{DynamicResource ThemeDangerBrush}"/>
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>

@@ -108,7 +108,7 @@ namespace ToolboxApp.Utils
 
         // 调用方持有冻结图；交互操作（含异步识别）全部结束后才能释放它。
         internal static async Task CaptureWithActionsAsync(DesktopCapture capture, bool region,
-            Func<ScreenshotAction, Rectangle, System.Windows.Window, CancellationToken, Action<string>, Task<bool>> execute,
+            Func<ScreenshotAction, Rectangle, IReadOnlyList<Rectangle>, System.Windows.Window, CancellationToken, Action<string>, Task<bool>> execute,
             CancellationToken cancellationToken)
         {
             if (capture == null) throw new ArgumentNullException(nameof(capture));

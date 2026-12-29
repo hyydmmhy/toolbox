@@ -40,7 +40,7 @@ namespace ToolboxApp.Views.Other
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "读取失败", MessageBoxButton.OK, MessageBoxImage.Error);
+                ThemedMessageBox.Show(ex.Message, "读取失败", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -84,7 +84,7 @@ namespace ToolboxApp.Views.Other
             var text = TxtSource.Text ?? string.Empty;
             if (string.IsNullOrWhiteSpace(text))
             {
-                MessageBox.Show("请先输入或导入要翻译的内容", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+                ThemedMessageBox.Show("请先输入或导入要翻译的内容", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -125,7 +125,7 @@ namespace ToolboxApp.Views.Other
             catch (Exception ex)
             {
                 TxtStatus.Text = "翻译失败：" + ex.Message;
-                MessageBox.Show(ex.Message, "翻译失败", MessageBoxButton.OK, MessageBoxImage.Error);
+                ThemedMessageBox.Show(ex.Message, "翻译失败", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -184,7 +184,7 @@ namespace ToolboxApp.Views.Other
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "保存失败", MessageBoxButton.OK, MessageBoxImage.Error);
+                ThemedMessageBox.Show(ex.Message, "保存失败", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

@@ -4,7 +4,7 @@
              Padding="16">
     <DockPanel>
         <!-- 常见字符编码对照表 -->
-        <TextBlock Text="常见字符编码对照表" Foreground="#666666" DockPanel.Dock="Bottom" Margin="0,8,0,8"/>
+        <TextBlock Text="常见字符编码对照表" Foreground="{DynamicResource ThemeTextSecondaryBrush}" DockPanel.Dock="Bottom" Margin="0,8,0,8"/>
         <DataGrid x:Name="RefTable" DockPanel.Dock="Bottom"
                   CanUserReorderColumns="False" CanUserResizeRows="False"
                   CanUserSortColumns="False" GridLinesVisibility="All"

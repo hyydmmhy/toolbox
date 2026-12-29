@@ -44,6 +44,84 @@ namespace ToolboxApp
 
         private bool _needCenterOnFirstShow = false;
 
+        // 截图遮罩期间禁止主窗口被任何路径重新拉起（WPF 关闭回退/托盘/单实例唤起等）。
+        private bool _captureHideActive;
+        private bool _captureHideMoved;
+        private double _capturePrevOpacity;
+        private double _capturePrevLeft;
+        private double _capturePrevTop;
+
+        internal bool IsCaptureHideActive => _captureHideActive;
+
+        internal void EnterCaptureHide()
+        {
+            if (_captureHideActive) return;
+            _captureHideActive = true;
+            // 即使被别的路径强行显示，也让它不可见、不在屏幕内、不接收鼠标，不会进入截图画面也不会挡住选区。
+            _capturePrevOpacity = Opacity;
+            Opacity = 0;
+            IsHitTestVisible = false;
+            _captureHideMoved = false;
+            if (WindowState == WindowState.Normal && !double.IsNaN(Left) && !double.IsNaN(Top))
+            {
+                _capturePrevLeft = Left;
+                _capturePrevTop = Top;
+                _captureHideMoved = true;
+                Left = -32000;
+                Top = -32000;
+            }
+            Hide();
+        }
+
+        internal void ExitCaptureHide()
+        {
+            if (!_captureHideActive) return;
+            _captureHideActive = false;
+            if (_captureHideMoved)
+            {
+                Left = _capturePrevLeft;
+                Top = _capturePrevTop;
+                _captureHideMoved = false;
+            }
+            Opacity = _capturePrevOpacity;
+            IsHitTestVisible = true;
+            IntPtr hwnd = new WindowInteropHelper(this).Handle;
+            IntPtr previousForeground = GetForegroundWindow();
+            bool wasVisible = IsVisible;
+            bool activated = ShowActivated;
+            try
+            {
+                if (!wasVisible)
+                {
+                    // WPF 不允许最大化窗口以非激活方式 Show，先显示再把焦点还给原前台窗口。
+                    ShowActivated = WindowState == WindowState.Maximized ? activated : false;
+                    Show();
+                }
+            }
+            catch (InvalidOperationException)
+            {
+                ShowActivated = true;
+                Show();
+            }
+            finally { ShowActivated = activated; }
+            // 抑制期间若有 Show 被拦截，WPF 状态与 HWND 可能不同步，这里兜底显示且不抢焦点。
+            if (hwnd != IntPtr.Zero && !IsWindowVisible(hwnd))
+                ShowWindow(hwnd, 4 /* SW_SHOWNOACTIVATE */);
+            if (!wasVisible && WindowState == WindowState.Maximized &&
+                previousForeground != IntPtr.Zero && previousForeground != hwnd && IsWindow(previousForeground))
+                SetForegroundWindow(previousForeground);
+        }
+
+        private IntPtr CaptureHideWndProc(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
+        {
+            // 截图遮罩期间若主窗口被任何路径重新显示（WPF 激活回退、托盘唤起等），
+            // 在消息泵里立即重新隐藏，保证「隐藏主窗口」期间主窗口不会拉起抢焦点。
+            // 用 WM_WINDOWPOSCHANGED：最大化等显示路径不一定发 WM_SHOWWINDOW。
+            if (_captureHideActive && message == 0x0047 /* WM_WINDOWPOSCHANGED */ && IsWindowVisible(hwnd))
+                Dispatcher.BeginInvoke(new Action(() => { if (_captureHideActive) Hide(); }));
+            return IntPtr.Zero;
+        }
+
         internal ScreenshotOcrController ScreenshotOcr { get; }
         internal bool IsScreenshotCaptureBusy =>
             _pages.TryGetValue("截图工具", out var page) &&
@@ -52,17 +130,19 @@ namespace ToolboxApp
         public MainWindow()
         {
             InitializeComponent();
+            ThemeManager.AttachWindow(this);
+            ThemeManager.ThemeChanged += OnThemeChanged;
             ScreenshotOcr = new ScreenshotOcrController(this);
             ScreenshotOcr.NotificationRequested += ShowScreenshotOcrNotification;
             RegisterPages();
             LoadCategory("common");
+            UpdateThemeButton();
 
             // 防止首次最大化时黑色闪烁
             SourceInitialized += (s, e) =>
             {
-                var hwnd = new WindowInteropHelper(this).Handle;
-                var hBrush = CreateSolidBrush(0x00F5F5F5); // 与窗口背景色一致
-                SetClassLongPtr(hwnd, -10 /* GCL_HBRBACKGROUND */, hBrush);
+                ApplyWindowBackgroundBrush();
+                HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(CaptureHideWndProc);
             };
 
             // 开机自启时标记首次打开需居中
@@ -102,12 +182,24 @@ namespace ToolboxApp
             catch (Exception ex)
             {
                 _trayInitializationFailed = true;
-                MessageBox.Show($"托盘图标初始化失败：{ex.Message}", "工具箱", MessageBoxButton.OK, MessageBoxImage.Error);
+                ThemedMessageBox.Show($"托盘图标初始化失败：{ex.Message}", "工具箱", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
         [DllImport("user32.dll", SetLastError = true)]
         private static extern bool SetForegroundWindow(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetForegroundWindow();
+
+        [DllImport("user32.dll")]
+        private static extern bool IsWindowVisible(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        private static extern bool IsWindow(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
 
         [DllImport("gdi32.dll")]
         private static extern IntPtr CreateSolidBrush(int crColor);
@@ -184,6 +276,53 @@ namespace ToolboxApp
             catch { return null; }
         }
 
+        private void OnThemeChanged()
+        {
+            if (Dispatcher.CheckAccess()) ApplyThemeChange();
+            else if (!Dispatcher.HasShutdownStarted) Dispatcher.BeginInvoke(new Action(ApplyThemeChange));
+        }
+
+        private void ApplyThemeChange()
+        {
+            UpdateThemeButton();
+            ApplyWindowBackgroundBrush();
+            ApplyTrayTheme();
+        }
+
+        private void UpdateThemeButton()
+        {
+            BtnTheme.IsChecked = ThemeManager.IsDark;
+            BtnTheme.Content = ThemeManager.IsDark ? "☀ 浅色" : "🌙 深色";
+            BtnTheme.ToolTip = ThemeManager.IsDark ? "切换到浅色主题" : "切换到深色主题";
+        }
+
+        private void BtnTheme_Click(object sender, RoutedEventArgs e)
+        {
+            ThemeManager.SetTheme(BtnTheme.IsChecked == true ? AppTheme.Dark : AppTheme.Light);
+        }
+
+        private void ApplyWindowBackgroundBrush()
+        {
+            var hwnd = new WindowInteropHelper(this).Handle;
+            if (hwnd == IntPtr.Zero) return;
+            var bg = ThemeManager.GetDrawingColor("ThemeBackgroundBrush");
+            var hBrush = CreateSolidBrush((bg.R << 16) | (bg.G << 8) | bg.B);
+            SetClassLongPtr(hwnd, -10 /* GCL_HBRBACKGROUND */, hBrush);
+        }
+
+        private void ApplyTrayTheme()
+        {
+            if (_trayMenuStrip == null) return;
+            if (_trayMenuStrip.Visible) _trayMenuStrip.Close();
+            _trayMenuStrip.BackColor = ThemeManager.GetDrawingColor("ThemeMenuBackgroundBrush");
+            _trayMenuStrip.ForeColor = ThemeManager.GetDrawingColor("ThemeTextBrush");
+            foreach (WinForms.ToolStripItem item in _trayMenuStrip.Items)
+            {
+                if (item is WinForms.ToolStripMenuItem menuItem) menuItem.ForeColor = _trayMenuStrip.ForeColor;
+            }
+            _trayMenuStrip.Invalidate();
+        }
+
         private void InitTrayIcon()
         {
             _notifyIcon = new WinForms.NotifyIcon();
@@ -199,7 +338,6 @@ namespace ToolboxApp
 
             // 右键菜单
             _trayMenuStrip = new RoundedContextMenuStrip();
-            _trayMenuStrip.BackColor = System.Drawing.Color.FromArgb(252, 252, 252);
             _trayMenuStrip.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
             _trayMenuStrip.ShowImageMargin = false;
             _trayMenuStrip.ShowCheckMargin = false;
@@ -209,9 +347,6 @@ namespace ToolboxApp
             var itemPad = new WinForms.Padding(12, 6, 28, 6);
             var showMenuItem = new WinForms.ToolStripMenuItem("       打开界面") { Padding = itemPad };
             showMenuItem.Click += (s, e) => Dispatcher.BeginInvoke(new Action(ShowMainWindow));
-
-            var pinMenuItem = new WinForms.ToolStripMenuItem("       剪贴板贴图") { Padding = itemPad };
-            pinMenuItem.Click += (s, e) => Dispatcher.BeginInvoke(new Action(() => { _ = ScreenshotOcr.PinClipboardAsync(); }));
 
             _autoStartMenuItem = new WinForms.ToolStripMenuItem() { Padding = itemPad };
             _autoStartMenuItem.Tag = IsAutoStartEnabled();
@@ -224,10 +359,10 @@ namespace ToolboxApp
             exitMenuItem.Click += OnExitClick;
 
             _trayMenuStrip.Items.Add(showMenuItem);
-            _trayMenuStrip.Items.Add(pinMenuItem);
             _trayMenuStrip.Items.Add(_autoStartMenuItem);
             _trayMenuStrip.Items.Add(separator);
             _trayMenuStrip.Items.Add(exitMenuItem);
+            ApplyTrayTheme();
 
             // 隐藏窗口用于托盘菜单焦点管理（解决：位置、自动关闭、任务栏、不拉起主窗口）
             _trayHelperForm = new WinForms.Form
@@ -254,7 +389,8 @@ namespace ToolboxApp
 
         private void ShowMainWindow()
         {
-            if (_exiting) return;
+            // 截图遮罩期间忽略托盘唤起，避免主窗口被拉起挡住选区。
+            if (_exiting || _captureHideActive) return;
             Show();
             ShowInTaskbar = true;
             WindowState = WindowState.Normal;
@@ -417,6 +553,7 @@ namespace ToolboxApp
                 ("系统菜单", () => new Views.Other.ContextMenuPage()),
                 ("日历计算", () => new Views.Other.CalendarPage()),
                 ("内存优化", () => new Views.Other.MemoryOptimizePage()),
+                ("软件图标删除", () => new Views.Other.IconNamespacePage()),
                 ("系统工具", () => new Views.SysTools.SystemToolsPage()),
                 ("右键管理", () => new Views.SysTools.ShellContextMenuPage()),
                 ("开发依赖", () => new Views.SysTools.DevelopmentDependenciesPage()),
@@ -597,7 +734,7 @@ namespace ToolboxApp
             {
                 var rc = new System.Drawing.Rectangle(4, 1, e.Item.Width - 8, e.Item.Height - 2);
                 using (var path = RoundedRect(rc, 4))
-                using (var brush = new System.Drawing.SolidBrush(System.Drawing.Color.FromArgb(240, 240, 240)))
+                using (var brush = new System.Drawing.SolidBrush(ThemeManager.GetDrawingColor("ThemeMenuHoverBrush")))
                 {
                     e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
                     e.Graphics.FillPath(brush, path);
@@ -620,7 +757,7 @@ namespace ToolboxApp
                 int checkW = 10, checkH = 8;
                 int x = 14;
                 int y = (e.Item.Height - checkH) / 2;
-                using (var pen = new System.Drawing.Pen(System.Drawing.Color.FromArgb(0, 120, 212), 1.8f))
+                using (var pen = new System.Drawing.Pen(ThemeManager.GetDrawingColor("AccentBrush"), 1.8f))
                 {
                     e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
                     e.Graphics.DrawLines(pen, new[]
@@ -636,7 +773,7 @@ namespace ToolboxApp
         protected override void OnRenderSeparator(WinForms.ToolStripSeparatorRenderEventArgs e)
         {
             int y = e.Item.Height / 2;
-            using (var pen = new System.Drawing.Pen(System.Drawing.Color.FromArgb(230, 230, 230)))
+            using (var pen = new System.Drawing.Pen(ThemeManager.GetDrawingColor("ThemeBorderBrush")))
                 e.Graphics.DrawLine(pen, 12, y, e.Item.Width - 12, y);
         }
 
@@ -644,7 +781,7 @@ namespace ToolboxApp
         {
             // 绘制一圈浅灰细边框增加层次感
             var rc = new System.Drawing.Rectangle(0, 0, e.AffectedBounds.Width - 1, e.AffectedBounds.Height - 1);
-            using (var pen = new System.Drawing.Pen(System.Drawing.Color.FromArgb(210, 210, 210)))
+            using (var pen = new System.Drawing.Pen(ThemeManager.GetDrawingColor("ThemeMenuBorderBrush")))
             {
                 e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
                 e.Graphics.DrawRectangle(pen, rc);
@@ -653,7 +790,7 @@ namespace ToolboxApp
 
         protected override void OnRenderToolStripBackground(WinForms.ToolStripRenderEventArgs e)
         {
-            using (var brush = new System.Drawing.SolidBrush(System.Drawing.Color.FromArgb(252, 252, 252)))
+            using (var brush = new System.Drawing.SolidBrush(ThemeManager.GetDrawingColor("ThemeMenuBackgroundBrush")))
                 e.Graphics.FillRectangle(brush, e.AffectedBounds);
         }
 
@@ -672,14 +809,16 @@ namespace ToolboxApp
 
     internal class TrayMenuColorTable : WinForms.ProfessionalColorTable
     {
+        private static System.Drawing.Color Background => ThemeManager.GetDrawingColor("ThemeMenuBackgroundBrush");
+        private static System.Drawing.Color Border => ThemeManager.GetDrawingColor("ThemeBorderBrush");
         public override System.Drawing.Color MenuBorder => System.Drawing.Color.Transparent;
         public override System.Drawing.Color MenuItemSelected => System.Drawing.Color.Transparent;
         public override System.Drawing.Color MenuItemBorder => System.Drawing.Color.Transparent;
-        public override System.Drawing.Color ToolStripDropDownBackground => System.Drawing.Color.FromArgb(252, 252, 252);
-        public override System.Drawing.Color ImageMarginGradientBegin => System.Drawing.Color.FromArgb(252, 252, 252);
-        public override System.Drawing.Color ImageMarginGradientMiddle => System.Drawing.Color.FromArgb(252, 252, 252);
-        public override System.Drawing.Color ImageMarginGradientEnd => System.Drawing.Color.FromArgb(252, 252, 252);
-        public override System.Drawing.Color SeparatorDark => System.Drawing.Color.FromArgb(230, 230, 230);
+        public override System.Drawing.Color ToolStripDropDownBackground => Background;
+        public override System.Drawing.Color ImageMarginGradientBegin => Background;
+        public override System.Drawing.Color ImageMarginGradientMiddle => Background;
+        public override System.Drawing.Color ImageMarginGradientEnd => Background;
+        public override System.Drawing.Color SeparatorDark => Border;
         public override System.Drawing.Color SeparatorLight => System.Drawing.Color.Transparent;
         public override System.Drawing.Color CheckBackground => System.Drawing.Color.Transparent;
         public override System.Drawing.Color CheckSelectedBackground => System.Drawing.Color.Transparent;

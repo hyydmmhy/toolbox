@@ -11,7 +11,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="cURL 命令（支持 bash / cmd 格式，可多行）" Foreground="#666666" Margin="0,0,0,4"/>
+        <TextBlock Grid.Row="0" Text="cURL 命令（支持 bash / cmd 格式，可多行）" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,4"/>
         <TextBox Grid.Row="1" x:Name="TxtCommand" AcceptsReturn="True" AcceptsTab="True"
                  TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
                  FontFamily="Consolas" MinHeight="120"/>
@@ -29,7 +29,7 @@
                        ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
         </StackPanel>
 
-        <TextBlock Grid.Row="3" Text="响应" Foreground="#666666" Margin="0,4,0,4"/>
+        <TextBlock Grid.Row="3" Text="响应" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,4,0,4"/>
         <TextBox Grid.Row="4" x:Name="TxtResponse" IsReadOnly="True"
                  AcceptsReturn="True" TextWrapping="NoWrap"
                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows.Forms;
 
 namespace SysMenu.Forms
@@ -17,6 +17,7 @@ namespace SysMenu.Forms
         {
             InitializeComponent();
             InitializeControls(manager, window);
+            ToolboxApp.Utils.WinFormsTheme.Apply(this);
         }
 
         private void InitializeControls(LanguageManager manager, Window window)

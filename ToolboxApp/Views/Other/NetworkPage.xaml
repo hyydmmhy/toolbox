@@ -25,9 +25,9 @@
         </TabItem>
         <TabItem Header="IPv4/Long转换">
             <StackPanel Margin="16">
-                <TextBlock Text="IPv4 地址" Foreground="#666666" Margin="0,0,0,4"/>
+                <TextBlock Text="IPv4 地址" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,4"/>
                 <TextBox x:Name="TxtIPv4" Width="260" Height="32" HorizontalAlignment="Left"/>
-                <TextBlock Text="Long 值" Foreground="#666666" Margin="0,12,0,4"/>
+                <TextBlock Text="Long 值" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,12,0,4"/>
                 <TextBox x:Name="TxtLong" Width="260" Height="32" HorizontalAlignment="Left"/>
                 <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                     <Button Content="IPv4→Long" Click="BtnIPv4ToLong_Click"/>
@@ -38,7 +38,7 @@
         <TabItem Header="域名转IP">
             <DockPanel Margin="16">
                 <StackPanel DockPanel.Dock="Top">
-                    <TextBlock Text="域名" Foreground="#666666" Margin="0,0,0,4"/>
+                    <TextBlock Text="域名" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,4"/>
                     <TextBox x:Name="TxtDomain" Width="300" Height="32" HorizontalAlignment="Left"/>
                     <Button Content="解析" Margin="0,12,0,0" HorizontalAlignment="Left" Click="BtnResolveDomain_Click"/>
                 </StackPanel>
@@ -51,11 +51,11 @@
             <DockPanel Margin="16">
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <StackPanel>
-                        <TextBlock Text="主机" Foreground="#666666" Margin="0,0,0,4"/>
+                        <TextBlock Text="主机" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,4"/>
                         <TextBox x:Name="TxtPingHost" Width="260" Height="32"/>
                     </StackPanel>
                     <StackPanel Margin="12,0,0,0">
-                        <TextBlock Text="次数" Foreground="#666666" Margin="0,0,0,4"/>
+                        <TextBlock Text="次数" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,4"/>
                         <TextBox x:Name="TxtPingCount" Width="80" Height="32" Text="4"/>
                     </StackPanel>
                     <Button Content="PING" Margin="12,18,0,0" Click="BtnPing_Click"/>
@@ -68,7 +68,7 @@
         <TabItem Header="端口查询">
             <DockPanel Margin="16">
                 <StackPanel DockPanel.Dock="Top">
-                    <TextBlock Text="端口号（多个用逗号分隔）" Foreground="#666666" Margin="0,0,0,4"/>
+                    <TextBlock Text="端口号（多个用逗号分隔）" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,4"/>
                     <StackPanel Orientation="Horizontal">
                         <TextBox x:Name="TxtQueryPort" Width="260" Height="32"/>
                         <Button Content="查询" Margin="8,0,0,0" Click="BtnQueryPort_Click"/>
@@ -83,7 +83,7 @@
         <TabItem Header="防火墙管理">
             <DockPanel Margin="16">
                 <StackPanel DockPanel.Dock="Top">
-                    <TextBlock Text="端口号" Foreground="#666666" Margin="0,0,0,4"/>
+                    <TextBlock Text="端口号" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,4"/>
                     <TextBox x:Name="TxtFirewallPort" Width="200" Height="32" HorizontalAlignment="Left"/>
                     <WrapPanel Margin="0,12,0,0">
                         <Button Content="查看端口" Margin="0,0,8,8" Click="BtnFwView_Click"/>

@@ -10,7 +10,7 @@
             <Setter Property="Height" Value="32"/>
             <Setter Property="Padding" Value="7"/>
             <Setter Property="Margin" Value="1,0"/>
-            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeToolbarGlyphBrush}"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
@@ -27,11 +27,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="ButtonBorder" Property="Background" Value="#E8F1FF"/>
-                                <Setter Property="Foreground" Value="#1670D8"/>
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource ThemeToolbarHoverBackgroundBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource ThemeToolbarHoverForegroundBrush}"/>
                             </Trigger>
-                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBorder" Property="Background" Value="#D9E9FF"/></Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#75A9E3"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource ThemeToolbarPressedBackgroundBrush}"/></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource ThemeToolbarFocusBorderBrush}"/></Trigger>
                             <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.35"/></Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -50,7 +50,7 @@
             <Setter Property="IsHitTestVisible" Value="False"/>
         </Style>
     </Window.Resources>
-    <Border Background="#FCFCFD" BorderBrush="#D7DDE5" BorderThickness="1" CornerRadius="7" Padding="8,3">
+    <Border Background="{DynamicResource ThemeToolbarBackgroundBrush}" BorderBrush="{DynamicResource ThemeToolbarBorderBrush}" BorderThickness="1" CornerRadius="7" Padding="8,3">
         <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
             <StackPanel Orientation="Horizontal">
                 <Button x:Name="CopyButton" Style="{StaticResource ToolbarButton}" AutomationProperties.Name="复制图片"
@@ -62,7 +62,7 @@
                     <Path Style="{StaticResource ToolbarGlyph}" Data="M5,2 H2 V5 M11,2 H14 V5 M14,11 V14 H11 M5,14 H2 V11 M5,6 H11 M8,6 V11 M6,11 H10"/>
                 </Button>
                 <Button x:Name="CancelActionButton" Style="{StaticResource ToolbarButton}" Visibility="Collapsed"
-                        Foreground="#CF4444" AutomationProperties.Name="取消识别" ToolTip="取消识别" Click="CancelAction_Click">
+                        Foreground="{DynamicResource ThemeToolbarDangerBrush}" AutomationProperties.Name="取消识别" ToolTip="取消识别" Click="CancelAction_Click">
                     <Path Style="{StaticResource ToolbarGlyph}" Data="M4,4 H12 V12 H4 Z"/>
                 </Button>
                 <Button x:Name="PinButton" Style="{StaticResource ToolbarButton}" AutomationProperties.Name="贴到屏幕"
@@ -73,12 +73,16 @@
                         ToolTip="保存（Ctrl+S）" Click="Save_Click">
                     <Path Style="{StaticResource ToolbarGlyph}" Data="M2,2 H12 L14,4 V14 H2 Z M5,2 V6 H11 V2 M5,14 V9 H11 V14"/>
                 </Button>
-                <Border Width="1" Height="18" Background="#D7DDE5" Margin="4,0"/>
+                <Button x:Name="MarkButton" Style="{StaticResource ToolbarButton}" AutomationProperties.Name="矩形标记"
+                        ToolTip="矩形标记（拖动绘制红色矩形，Ctrl+Z 撤销，再点一次退出）" Click="Mark_Click">
+                    <Path Style="{StaticResource ToolbarGlyph}" Data="M3,4 H13 V12 H3 Z"/>
+                </Button>
+                <Border Width="1" Height="18" Background="{DynamicResource ThemeToolbarBorderBrush}" Margin="4,0"/>
                 <Button x:Name="ReselectButton" Style="{StaticResource ToolbarButton}" AutomationProperties.Name="重新框选"
                         ToolTip="重新框选（R / 右键）" Click="Reselect_Click">
                     <Path Style="{StaticResource ToolbarGlyph}" Data="M5,2 H2 V5 M11,2 H14 V5 M14,11 V14 H11 M5,14 H2 V11 M8,5 V11 M5,8 H11"/>
                 </Button>
-                <Border Width="1" Height="18" Background="#D7DDE5" Margin="4,0"/>
+                <Border Width="1" Height="18" Background="{DynamicResource ThemeToolbarBorderBrush}" Margin="4,0"/>
                 <Button x:Name="CloseButton" Style="{StaticResource ToolbarButton}" AutomationProperties.Name="关闭"
                         ToolTip="关闭（Esc）" Click="Close_Click">
                     <Path Style="{StaticResource ToolbarGlyph}" Data="M4,4 L12,12 M12,4 L4,12"/>
@@ -90,9 +94,9 @@
                     </Border.ToolTip>
                     <Grid Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <Path x:Name="StatusGlyph" Data="M8,1 A7,7 0 1 0 8,15 A7,7 0 1 0 8,1 M8,4 V9 M8,12 V12.2"
-                              Stretch="Uniform" Stroke="#CF4444" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                              Stretch="Uniform" Stroke="{DynamicResource ThemeToolbarDangerBrush}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
                         <Path x:Name="BusySpinner" Visibility="Collapsed" Data="M8,1 A7,7 0 1 1 1,8"
-                              Stretch="Uniform" Stroke="#2474D8" StrokeThickness="1.7" StrokeStartLineCap="Round"
+                              Stretch="Uniform" Stroke="{DynamicResource ThemeToolbarSpinnerBrush}" StrokeThickness="1.7" StrokeStartLineCap="Round"
                               StrokeEndLineCap="Round" RenderTransformOrigin="0.5,0.5">
                             <Path.RenderTransform><RotateTransform/></Path.RenderTransform>
                             <Path.Style>

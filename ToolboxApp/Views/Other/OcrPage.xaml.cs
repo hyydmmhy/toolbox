@@ -31,7 +31,7 @@ namespace ToolboxApp.Views.Other
             if (_cts != null || _clearingCache) return;
             if (!System.Windows.Clipboard.ContainsImage())
             {
-                MessageBox.Show("剪贴板中没有图片", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ThemedMessageBox.Show("剪贴板中没有图片", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -275,7 +275,7 @@ namespace ToolboxApp.Views.Other
                 return;
             }
 
-            var result = MessageBox.Show("确认删除本地 OCR 模型缓存？", "提示",
+            var result = ThemedMessageBox.Show("确认删除本地 OCR 模型缓存？", "提示",
                 MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (result != MessageBoxResult.Yes) return;
 

@@ -24,7 +24,10 @@ namespace ToolboxApp.Utils
         private readonly Stopwatch _clock = Stopwatch.StartNew();
         private readonly HashSet<long> _queries = new HashSet<long>();
         private readonly Queue<long> _queryOrder = new Queue<long>();
-        private Point _start, _pointer;
+        private readonly List<Rectangle> _marks = new List<Rectangle>();
+        private Point _start, _pointer, _markStart;
+        private Rectangle? _draftMark;
+        private bool _markPressed, _annotating;
         private IntPtr _queryRoot;
         private Rectangle _rootBounds, _coarse, _lastPixelCoarse;
         private Point? _lastPixelPoint;
@@ -35,7 +38,7 @@ namespace ToolboxApp.Utils
         private enum InteractionState { Selecting, Selected, Busy, Completed }
         private InteractionState _state;
         private bool _interactive, _closeRequested;
-        private Func<ScreenshotAction, Rectangle, System.Windows.Window, CancellationToken, Action<string>, Task<bool>> _execute;
+        private Func<ScreenshotAction, Rectangle, IReadOnlyList<Rectangle>, System.Windows.Window, CancellationToken, Action<string>, Task<bool>> _execute;
         private CancellationToken _sessionToken;
         private CancellationTokenSource _actionCancellation;
         private Task _actionTask = Task.CompletedTask;
@@ -86,6 +89,10 @@ namespace ToolboxApp.Utils
         internal bool IsInteractive => _interactive;
         internal bool IsSelectionLocked => _interactive && _state != InteractionState.Selecting && !IsCompleted;
         internal bool IsActionBusy => _interactive && _state == InteractionState.Busy;
+        internal bool IsAnnotating => _annotating;
+        internal bool IsMarking => _markPressed;
+        internal Rectangle? DraftMark => _draftMark;
+        internal IReadOnlyList<Rectangle> Marks => _marks;
         private bool CanSelect => !_interactive || _state == InteractionState.Selecting;
         internal bool IsCompleted { get; private set; }
         internal Rectangle? Result { get; private set; }
@@ -267,6 +274,81 @@ namespace ToolboxApp.Utils
             _toolbar.ShowAt(selected, releasePoint, _monitors);
         }
 
+        internal void ToggleAnnotation()
+        {
+            if (!_interactive || _state != InteractionState.Selected || _closeRequested || IsCompleted || _disposed) return;
+            SetAnnotating(!_annotating);
+        }
+
+        private void SetAnnotating(bool annotating)
+        {
+            _annotating = annotating;
+            _markPressed = false;
+            _draftMark = null;
+            _status = annotating ? "拖动鼠标绘制红色矩形，Ctrl+Z 撤销，ESC 退出标记" :
+                "选择操作；Enter 复制图片，Ctrl+O 识别文字，R 重新框选";
+            RefreshInteractivePresentation();
+        }
+
+        internal bool BeginMark(Point point)
+        {
+            if (!_interactive || _state != InteractionState.Selected || _closeRequested || IsCompleted || _disposed) return false;
+            if (!_annotating || !Selection.Contains(point)) return false;
+            _markStart = point;
+            _markPressed = true;
+            _draftMark = ClipMark(point, point);
+            Changed?.Invoke();
+            return true;
+        }
+
+        internal void UpdateMark(Point point)
+        {
+            if (!_markPressed) return;
+            Rectangle next = ClipMark(_markStart, point);
+            if (_draftMark == next) return;
+            _draftMark = next;
+            Changed?.Invoke();
+        }
+
+        internal void EndMark(Point point)
+        {
+            if (!_markPressed) return;
+            Rectangle mark = ClipMark(_markStart, point);
+            _markPressed = false;
+            _draftMark = null;
+            if (mark.Width >= 2 && mark.Height >= 2) _marks.Add(mark);
+            Changed?.Invoke();
+        }
+
+        internal void CancelMark()
+        {
+            if (!_markPressed) return;
+            _markPressed = false;
+            _draftMark = null;
+            Changed?.Invoke();
+        }
+
+        internal void UndoMark()
+        {
+            if (!_interactive || _state != InteractionState.Selected || _closeRequested || IsCompleted || _disposed) return;
+            if (_marks.Count == 0) return;
+            _marks.RemoveAt(_marks.Count - 1);
+            Changed?.Invoke();
+        }
+
+        private Rectangle ClipMark(Point first, Point second)
+        {
+            Rectangle mark = Rectangle.FromLTRB(Math.Min(first.X, second.X), Math.Min(first.Y, second.Y),
+                Math.Max(first.X, second.X), Math.Max(first.Y, second.Y));
+            return Rectangle.Intersect(Selection, mark);
+        }
+
+        internal void KeepToolbarOnTop()
+        {
+            if (!_interactive || _state != InteractionState.Selected || IsCompleted || _disposed) return;
+            _toolbar?.BringToFront();
+        }
+
         internal void Reselect()
         {
             if (!_interactive || _state != InteractionState.Selected || _closeRequested || IsCompleted || _disposed) return;
@@ -275,6 +357,10 @@ namespace ToolboxApp.Utils
             _snap = new SnapSelectionTracker();
             _queries.Clear();
             _queryOrder.Clear();
+            _marks.Clear();
+            _annotating = false;
+            _markPressed = false;
+            _draftMark = null;
             _pixelEpoch++;
             _lastPixelPoint = null;
             _pressed = _manual = false;
@@ -290,6 +376,9 @@ namespace ToolboxApp.Utils
         internal void ExecuteAction(ScreenshotAction action)
         {
             if (!_interactive || _state != InteractionState.Selected || _closeRequested || IsCompleted || _disposed) return;
+            _annotating = false;
+            _markPressed = false;
+            _draftMark = null;
             _actionCancellation = CancellationTokenSource.CreateLinkedTokenSource(_sessionToken);
             _currentAction = action;
             _state = InteractionState.Busy;
@@ -320,6 +409,7 @@ namespace ToolboxApp.Utils
         {
             bool success = false;
             string reportedStatus = null;
+            Rectangle[] marks = _marks.Count == 0 ? Array.Empty<Rectangle>() : _marks.ToArray();
             try
             {
                 // 先保存 _actionTask，关闭/取消时才能等待真正持有裁剪位图的任务。
@@ -330,7 +420,7 @@ namespace ToolboxApp.Utils
                     Interlocked.Exchange(ref reportedStatus, message ?? "");
                     ReportActionStatus(id, cancellation, message);
                 };
-                success = await _execute(action, selection, _toolbar, cancellation.Token, report);
+                success = await _execute(action, selection, marks, _toolbar, cancellation.Token, report);
                 if (!success && !cancellation.IsCancellationRequested && Volatile.Read(ref reportedStatus) != null)
                     _status = Volatile.Read(ref reportedStatus);
                 if (cancellation.IsCancellationRequested)
@@ -378,14 +468,29 @@ namespace ToolboxApp.Utils
         private void RefreshInteractivePresentation()
         {
             _toolbar?.SetPresentation(IsActionBusy, _currentAction == ScreenshotAction.RecognizeText,
-                _actionCancellation?.IsCancellationRequested == true, _closeRequested, _status);
+                _actionCancellation?.IsCancellationRequested == true, _closeRequested, _status, _annotating);
             Changed?.Invoke();
         }
 
         internal bool HandleKey(Key key, ModifierKeys modifiers)
         {
-            if (key == Key.Escape) { Cancel(); return true; }
+            if (key == Key.Escape)
+            {
+                if (_interactive && _annotating && _state == InteractionState.Selected)
+                {
+                    SetAnnotating(false);
+                    return true;
+                }
+                Cancel();
+                return true;
+            }
             if (!_interactive || IsCompleted || _disposed) return false;
+            if (key == Key.Z && modifiers == ModifierKeys.Control && _state == InteractionState.Selected && _marks.Count > 0)
+            {
+                if (IsActionBusy) return true;
+                UndoMark();
+                return true;
+            }
             bool copy = key == Key.Enter || key == Key.C && modifiers == ModifierKeys.Control;
             bool recognize = key == Key.O && modifiers == ModifierKeys.Control;
             bool save = key == Key.S && modifiers == ModifierKeys.Control;
@@ -408,6 +513,7 @@ namespace ToolboxApp.Utils
         internal void RightClick()
         {
             if (IsActionBusy) return;
+            if (_interactive && _state == InteractionState.Selected && _annotating) { SetAnnotating(false); return; }
             if (_interactive && _state == InteractionState.Selected) Reselect();
             else Cancel();
         }
@@ -445,7 +551,7 @@ namespace ToolboxApp.Utils
 
         internal static async Task RunInteractiveAsync(BitmapSource[] previews, Rectangle desktop,
             Rectangle[] monitors, WindowSnapTargets targets, CancellationToken token, PixelSnapDetector pixels,
-            Func<ScreenshotAction, Rectangle, System.Windows.Window, CancellationToken, Action<string>, Task<bool>> execute,
+            Func<ScreenshotAction, Rectangle, IReadOnlyList<Rectangle>, System.Windows.Window, CancellationToken, Action<string>, Task<bool>> execute,
             Rectangle? initialSelection = null)
         {
             if (execute == null) throw new ArgumentNullException(nameof(execute));

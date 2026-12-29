@@ -11,36 +11,36 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Border Grid.Column="0" Background="#F7F9FC" BorderBrush="#E0E6EF" BorderThickness="1"
+                <Border Grid.Column="0" Background="{DynamicResource ThemeSurfaceAltBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1"
                         CornerRadius="4" Padding="12,10" Margin="0,0,6,0">
                     <StackPanel>
-                        <TextBlock Text="物理内存总量" FontSize="12" Foreground="#666"/>
+                        <TextBlock Text="物理内存总量" FontSize="12" Foreground="{DynamicResource ThemeTextSecondaryBrush}"/>
                         <TextBlock x:Name="TotalPhysText" Text="-" FontSize="18" FontWeight="Medium"
-                                   Foreground="#1A1A1A" Margin="0,2,0,0"/>
+                                   Foreground="{DynamicResource ThemeTextBrush}" Margin="0,2,0,0"/>
                     </StackPanel>
                 </Border>
-                <Border Grid.Column="1" Background="#F7F9FC" BorderBrush="#E0E6EF" BorderThickness="1"
+                <Border Grid.Column="1" Background="{DynamicResource ThemeSurfaceAltBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1"
                         CornerRadius="4" Padding="12,10" Margin="0,0,6,0">
                     <StackPanel>
-                        <TextBlock Text="可用内存" FontSize="12" Foreground="#666"/>
+                        <TextBlock Text="可用内存" FontSize="12" Foreground="{DynamicResource ThemeTextSecondaryBrush}"/>
                         <TextBlock x:Name="AvailPhysText" Text="-" FontSize="18" FontWeight="Medium"
-                                   Foreground="#1A1A1A" Margin="0,2,0,0"/>
+                                   Foreground="{DynamicResource ThemeTextBrush}" Margin="0,2,0,0"/>
                     </StackPanel>
                 </Border>
-                <Border Grid.Column="2" Background="#F7F9FC" BorderBrush="#E0E6EF" BorderThickness="1"
+                <Border Grid.Column="2" Background="{DynamicResource ThemeSurfaceAltBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1"
                         CornerRadius="4" Padding="12,10" Margin="0,0,6,0">
                     <StackPanel>
-                        <TextBlock Text="缓存内存 (Standby)" FontSize="12" Foreground="#666"/>
+                        <TextBlock Text="缓存内存 (Standby)" FontSize="12" Foreground="{DynamicResource ThemeTextSecondaryBrush}"/>
                         <TextBlock x:Name="CacheText" Text="-" FontSize="18" FontWeight="Medium"
-                                   Foreground="#1A1A1A" Margin="0,2,0,0"/>
+                                   Foreground="{DynamicResource ThemeTextBrush}" Margin="0,2,0,0"/>
                     </StackPanel>
                 </Border>
-                <Border Grid.Column="3" Background="#F7F9FC" BorderBrush="#E0E6EF" BorderThickness="1"
+                <Border Grid.Column="3" Background="{DynamicResource ThemeSurfaceAltBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1"
                         CornerRadius="4" Padding="12,10">
                     <StackPanel>
-                        <TextBlock Text="已回收" FontSize="12" Foreground="#666"/>
+                        <TextBlock Text="已回收" FontSize="12" Foreground="{DynamicResource ThemeTextSecondaryBrush}"/>
                         <TextBlock x:Name="RecoveredText" Text="0 MB" FontSize="18" FontWeight="Medium"
-                                   Foreground="#00A870" Margin="0,2,0,0"/>
+                                   Foreground="{DynamicResource ThemeSuccessBrush}" Margin="0,2,0,0"/>
                     </StackPanel>
                 </Border>
             </Grid>
@@ -56,7 +56,7 @@
                 <Button Grid.Column="1" x:Name="RefreshBtn" Content="刷新" Click="RefreshBtn_Click"
                         HorizontalAlignment="Left" Margin="10,0,0,0" Padding="16,6"/>
                 <TextBlock Grid.Column="2" x:Name="StatusText" VerticalAlignment="Center"
-                           Text="尚未执行" Foreground="#888" Margin="16,0,0,0"/>
+                           Text="尚未执行" Foreground="{DynamicResource ThemeTextMutedBrush}" Margin="16,0,0,0"/>
             </Grid>
         </StackPanel>
     </Grid>

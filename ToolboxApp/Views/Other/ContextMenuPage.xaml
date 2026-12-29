@@ -4,14 +4,14 @@
              Padding="16">
     <StackPanel>
         <TextBlock Text="为所有窗口添加增强右键菜单，鼠标中键点击任意窗口标题栏触发。"
-                   Foreground="#666666" TextWrapping="Wrap" Margin="0,0,0,16"/>
+                   Foreground="{DynamicResource ThemeTextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,16"/>
         <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
             <Button x:Name="BtnToggle" Content="启用" Click="BtnToggle_Click"/>
             <Ellipse x:Name="StatusIndicator" Width="10" Height="10" Margin="12,0,6,0"
-                     VerticalAlignment="Center" Fill="#999999"/>
+                     VerticalAlignment="Center" Fill="{DynamicResource ThemeTextMutedBrush}"/>
             <TextBlock x:Name="TxtStatus" VerticalAlignment="Center" Text="已停止"/>
         </StackPanel>
-        <TextBlock Text="菜单功能" Foreground="#666666" Margin="0,0,0,8"/>
+        <TextBlock Text="菜单功能" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,8"/>
         <TextBlock LineHeight="24" TextWrapping="Wrap">
             <Run Text="● 详细信息 — 查看窗口和进程详情"/><LineBreak/>
             <Run Text="● 窗口始终置顶"/><LineBreak/>

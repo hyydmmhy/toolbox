@@ -116,7 +116,7 @@ namespace ToolboxApp.Utils
                 await Task.Yield();
                 if (hide)
                 {
-                    _owner.Hide();
+                    _owner.EnterCaptureHide();
                     await Snapshot.WaitForScreenUpdateAsync(cancellation.Token);
                 }
                 cancellation.Token.ThrowIfCancellationRequested();
@@ -137,7 +137,7 @@ namespace ToolboxApp.Utils
 
                 bool completed = false;
                 var capture = frozen;
-                await Snapshot.CaptureWithActionsAsync(capture, region, async (action, rectangle, owner, token, report) =>
+                await Snapshot.CaptureWithActionsAsync(capture, region, async (action, rectangle, marks, owner, token, report) =>
                 {
                     Action<string> status = text =>
                     {
@@ -148,7 +148,20 @@ namespace ToolboxApp.Utils
                     try
                     {
                         token.ThrowIfCancellationRequested();
-                        using (Bitmap image = await Task.Run(() => capture.Crop(rectangle), token))
+                        using (Bitmap image = await Task.Run(() =>
+                        {
+                            Bitmap cropped = capture.Crop(rectangle);
+                            try
+                            {
+                                ScreenshotAnnotations.DrawRectangleMarks(cropped, rectangle, marks);
+                                return cropped;
+                            }
+                            catch
+                            {
+                                cropped.Dispose();
+                                throw;
+                            }
+                        }, token))
                         {
                             await UpdatePreviewAsync(image, token);
                             bool success;
@@ -315,10 +328,7 @@ namespace ToolboxApp.Utils
         private void RestoreOwner(bool hidden)
         {
             if (!hidden || _exiting) return;
-            bool activated = _owner.ShowActivated;
-            _owner.ShowActivated = false;
-            _owner.Show();
-            _owner.ShowActivated = activated;
+            _owner.ExitCaptureHide();
         }
 
         internal void Cancel()

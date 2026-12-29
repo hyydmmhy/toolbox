@@ -158,7 +158,7 @@ namespace ToolboxApp.Views.Common
             ToggleButton.IsEnabled = busyStatus == null && !_exiting;
             ToggleButton.Content = running ? "停止" : "启动";
             StatusText.Text = busyStatus ?? (running ? "运行中" : "已停止");
-            StatusText.Foreground = running && busyStatus == null ? Brushes.ForestGreen : Brushes.Gray;
+            StatusText.SetResourceReference(TextBlock.ForegroundProperty, running && busyStatus == null ? "ThemeSuccessBrush" : "ThemeTextSecondaryBrush");
             if (!running)
             {
                 AddressBox.Clear();

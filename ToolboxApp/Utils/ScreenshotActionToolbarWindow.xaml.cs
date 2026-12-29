@@ -56,9 +56,20 @@ namespace ToolboxApp.Utils
             Focus();
         }
 
-        internal void SetPresentation(bool busy, bool recognizing, bool cancelRequested, bool closing, string status)
+        internal void SetPresentation(bool busy, bool recognizing, bool cancelRequested, bool closing, string status, bool annotating)
         {
-            CopyButton.IsEnabled = RecognizeButton.IsEnabled = PinButton.IsEnabled = SaveButton.IsEnabled = ReselectButton.IsEnabled = !busy && !closing;
+            CopyButton.IsEnabled = RecognizeButton.IsEnabled = PinButton.IsEnabled = SaveButton.IsEnabled =
+                MarkButton.IsEnabled = ReselectButton.IsEnabled = !busy && !closing;
+            if (annotating)
+            {
+                MarkButton.SetResourceReference(System.Windows.Controls.Control.BackgroundProperty, "ThemeToolbarActiveBackgroundBrush");
+                MarkButton.SetResourceReference(System.Windows.Controls.Control.ForegroundProperty, "ThemeToolbarActiveForegroundBrush");
+            }
+            else
+            {
+                MarkButton.ClearValue(System.Windows.Controls.Control.BackgroundProperty);
+                MarkButton.ClearValue(System.Windows.Controls.Control.ForegroundProperty);
+            }
             CancelActionButton.Visibility = busy && recognizing ? Visibility.Visible : Visibility.Collapsed;
             CancelActionButton.IsEnabled = !cancelRequested && !closing;
             CloseButton.IsEnabled = !closing;
@@ -75,6 +86,16 @@ namespace ToolboxApp.Utils
         {
             _allowClose = true;
             Close();
+        }
+
+        // 在选区遮罩上点击/绘制时，保持操作栏位于遮罩之上且不被遮挡。
+        internal void BringToFront()
+        {
+            if (!IsVisible) return;
+            IntPtr handle = new WindowInteropHelper(this).Handle;
+            if (handle == IntPtr.Zero) return;
+            using (ScreenshotScreenGeometry.EnterPhysicalCoordinates())
+                SetWindowPos(handle, new IntPtr(-1), 0, 0, 0, 0, 0x0013);
         }
 
         private void PositionToolbar()
@@ -104,6 +125,7 @@ namespace ToolboxApp.Utils
         private void Recognize_Click(object sender, RoutedEventArgs args) => _session.ExecuteAction(ScreenshotAction.RecognizeText);
         private void Pin_Click(object sender, RoutedEventArgs args) => _session.ExecuteAction(ScreenshotAction.PinImage);
         private void Save_Click(object sender, RoutedEventArgs args) => _session.ExecuteAction(ScreenshotAction.SaveImage);
+        private void Mark_Click(object sender, RoutedEventArgs args) => _session.ToggleAnnotation();
         private void Reselect_Click(object sender, RoutedEventArgs args) => _session.Reselect();
         private void CancelAction_Click(object sender, RoutedEventArgs args) => _session.CancelCurrentAction();
         private void Close_Click(object sender, RoutedEventArgs args) => _session.Cancel();

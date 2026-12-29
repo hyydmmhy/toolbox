@@ -1,0 +1,30 @@
+<Window x:Class="ToolboxApp.Views.ThemedMessageBoxWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="工具箱" SizeToContent="WidthAndHeight" MinWidth="340" MaxWidth="560"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
+        Background="{DynamicResource ThemeBackgroundBrush}" UseLayoutRounding="True"
+        SnapsToDevicePixels="True" PreviewKeyDown="Window_PreviewKeyDown">
+    <Grid Margin="22,20,22,18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <Border x:Name="IconCircle" Width="28" Height="28" CornerRadius="14" VerticalAlignment="Top" Margin="0,1,0,0">
+                <TextBlock x:Name="IconGlyph" Text="i" Foreground="White" FontWeight="Bold" FontSize="15"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock x:Name="MessageText" TextWrapping="Wrap" FontSize="13" Margin="12,2,0,0" MaxWidth="440"
+                       VerticalAlignment="Center" LineHeight="20"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="OkButton" Content="确定" MinWidth="78" Click="Ok_Click"/>
+            <Button x:Name="YesButton" Content="是" MinWidth="78" Click="Yes_Click"/>
+            <Button x:Name="NoButton" Content="否" MinWidth="78" Click="No_Click"/>
+            <Button x:Name="CancelButton" Content="取消" MinWidth="78" Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

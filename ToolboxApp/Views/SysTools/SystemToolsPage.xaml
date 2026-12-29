@@ -5,15 +5,15 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel>
             <DockPanel Margin="0,0,0,8">
-                <TextBlock DockPanel.Dock="Left" Text="常用工具" Foreground="#666666"/>
-                <TextBlock x:Name="IconRefreshStatus" Foreground="#666666" Margin="12,0,0,0" TextWrapping="Wrap"/>
+                <TextBlock DockPanel.Dock="Left" Text="常用工具" Foreground="{DynamicResource ThemeTextSecondaryBrush}"/>
+                <TextBlock x:Name="IconRefreshStatus" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="12,0,0,0" TextWrapping="Wrap"/>
             </DockPanel>
             <UniformGrid x:Name="CommonToolsPanel" Columns="6" Margin="0,0,0,16"/>
 
-            <TextBlock Text="系统管理" Foreground="#666666" Margin="0,0,0,8"/>
+            <TextBlock Text="系统管理" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,8"/>
             <UniformGrid x:Name="SystemManagePanel" Columns="6" Margin="0,0,0,16"/>
 
-            <TextBlock Text="网络工具" Foreground="#666666" Margin="0,0,0,8"/>
+            <TextBlock Text="网络工具" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,8"/>
             <UniformGrid x:Name="NetworkToolsPanel" Columns="6"/>
         </StackPanel>
     </ScrollViewer>

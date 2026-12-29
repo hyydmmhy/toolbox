@@ -3,7 +3,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="截图贴图" WindowStyle="None" ResizeMode="NoResize"
-        AllowsTransparency="False" Background="#FAFAFA" Topmost="True"
+        AllowsTransparency="False" Background="{DynamicResource ThemeBackgroundBrush}" Topmost="True"
         ShowInTaskbar="False" WindowStartupLocation="Manual"
         SourceInitialized="Window_SourceInitialized" Loaded="Window_Loaded"
         PreviewMouseLeftButtonDown="Window_PreviewMouseLeftButtonDown"
@@ -11,10 +11,10 @@
     <Border x:Name="ImageBorder" BorderThickness="1" SnapsToDevicePixels="True">
         <Border.Style>
             <Style TargetType="Border">
-                <Setter Property="BorderBrush" Value="#A4AAB2"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
                 <Style.Triggers>
                     <Trigger Property="IsMouseOver" Value="True">
-                        <Setter Property="BorderBrush" Value="#328CF6"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                     </Trigger>
                 </Style.Triggers>
             </Style>

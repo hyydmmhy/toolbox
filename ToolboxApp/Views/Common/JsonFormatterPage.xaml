@@ -14,7 +14,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="JSON 输入" Foreground="#666666" Margin="0,0,0,8"/>
+        <TextBlock Grid.Row="0" Text="JSON 输入" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,8"/>
         <TextBox Grid.Row="1" x:Name="TxtInput" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
                  TextWrapping="Wrap" VerticalContentAlignment="Top" Padding="6,4"/>
 
@@ -31,7 +31,7 @@
             <Button Content="下一个" Click="FindNext_Click" Padding="8,4"/>
         </StackPanel>
 
-        <TextBlock Grid.Row="4" Text="输出" Foreground="#666666" Margin="0,8,0,8"/>
+        <TextBlock Grid.Row="4" Text="输出" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,8,0,8"/>
         <TextBox Grid.Row="5" x:Name="TxtOutput" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
                  TextWrapping="Wrap" IsReadOnly="True" VerticalContentAlignment="Top" Padding="6,4"/>
 
@@ -39,6 +39,6 @@
             <Button Content="复制结果" Click="Copy_Click" Padding="12,6" Margin="0,0,8,0"/>
         </WrapPanel>
 
-        <Label Grid.Row="7" x:Name="LblStatus" Foreground="Gray"/>
+        <Label Grid.Row="7" x:Name="LblStatus" Foreground="{DynamicResource ThemeTextSecondaryBrush}"/>
     </Grid>
 </UserControl>

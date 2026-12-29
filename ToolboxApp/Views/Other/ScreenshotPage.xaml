@@ -3,8 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Padding="16">
     <DockPanel>
-        <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="#666666" Margin="0,0,0,12">
-            区域或全屏截图后显示操作栏，可复制图片、保存、识别文字或贴到屏幕。快速 OCR 会直接识别并复制文字。悬停可选择界面元素，拖拽框选；选区锁定后右键重新框选，ESC 关闭。
+        <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,12">
+            区域或全屏截图后显示操作栏，可复制图片、保存、识别文字、贴到屏幕或矩形标记。快速 OCR 会直接识别并复制文字。悬停可选择界面元素，拖拽框选；选区锁定后右键重新框选，ESC 关闭。
         </TextBlock>
         <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
             <Button x:Name="BtnRegion" Content="区域截图" Click="BtnRegion_Click" Margin="0,0,8,4"/>
@@ -24,7 +24,7 @@
             <Button x:Name="BtnApplyCaptureHotkey" Content="应用" Click="BtnApplyCaptureHotkey_Click" Margin="0,0,8,4"/>
             <Button x:Name="BtnDisableCaptureHotkey" Content="停用" Click="BtnDisableCaptureHotkey_Click" Margin="0,0,8,4"/>
         </WrapPanel>
-        <TextBlock x:Name="LblCaptureHotkeyStatus" DockPanel.Dock="Top" Foreground="#666666" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
+        <TextBlock x:Name="LblCaptureHotkeyStatus" DockPanel.Dock="Top" Foreground="{DynamicResource ThemeTextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
         <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
             <TextBlock Text="快速OCR快捷键" Width="104" VerticalAlignment="Center" Margin="0,0,0,4"/>
             <TextBox x:Name="HotkeyBox" Width="172" IsReadOnly="True" VerticalContentAlignment="Center"
@@ -34,11 +34,11 @@
             <Button x:Name="BtnDisableHotkey" Content="停用" Click="BtnDisableHotkey_Click" Margin="0,0,8,4"/>
             <Button x:Name="BtnCancelOcr" Content="取消" Click="BtnCancelOcr_Click" Visibility="Collapsed" Margin="0,0,0,4"/>
         </WrapPanel>
-        <TextBlock x:Name="LblHotkeyStatus" DockPanel.Dock="Top" Foreground="#666666" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
-        <TextBlock x:Name="LblOcrStatus" DockPanel.Dock="Top" Foreground="#666666" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
-        <TextBlock x:Name="LblStatus" DockPanel.Dock="Top" Margin="0,0,0,8" Foreground="#666666" Visibility="Collapsed"/>
-        <TextBlock DockPanel.Dock="Top" Text="预览" Foreground="#666666" Margin="0,0,0,4"/>
-        <Border BorderBrush="#D0D0D0" BorderThickness="1" Background="#F9F9F9" CornerRadius="4">
+        <TextBlock x:Name="LblHotkeyStatus" DockPanel.Dock="Top" Foreground="{DynamicResource ThemeTextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
+        <TextBlock x:Name="LblOcrStatus" DockPanel.Dock="Top" Foreground="{DynamicResource ThemeTextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
+        <TextBlock x:Name="LblStatus" DockPanel.Dock="Top" Margin="0,0,0,8" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Visibility="Collapsed"/>
+        <TextBlock DockPanel.Dock="Top" Text="预览" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,4"/>
+        <Border BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1" Background="{DynamicResource ThemeSurfaceAltBrush}" CornerRadius="4">
             <Image x:Name="ImgPreview" Stretch="Uniform" StretchDirection="DownOnly"
                    HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4"/>
         </Border>

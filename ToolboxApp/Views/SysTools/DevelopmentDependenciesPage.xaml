@@ -17,7 +17,7 @@
             </Grid>
 
             <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
-                <TextBlock x:Name="ToolsHeading" Text="开发工具（x64）" Foreground="#666666" Margin="4,0,0,8"/>
+                <TextBlock x:Name="ToolsHeading" Text="开发工具（x64）" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="4,0,0,8"/>
                 <WrapPanel x:Name="DevelopmentToolsPanel"/>
             </StackPanel>
 
@@ -27,11 +27,11 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Margin="0,0,16,0">
-                    <TextBlock Text="VC++ 运行库（x86 / x64）" Foreground="#666666" Margin="4,0,0,8"/>
+                    <TextBlock Text="VC++ 运行库（x86 / x64）" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="4,0,0,8"/>
                     <UniformGrid x:Name="VcPanel" Columns="2"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1">
-                    <TextBlock Text=".NET Framework（离线安装包）" Foreground="#666666" Margin="4,0,0,8" TextWrapping="Wrap"/>
+                    <TextBlock Text=".NET Framework（离线安装包）" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="4,0,0,8" TextWrapping="Wrap"/>
                     <UniformGrid x:Name="FrameworkPanel" Columns="1"/>
                 </StackPanel>
             </Grid>
@@ -39,7 +39,7 @@
             <DockPanel DockPanel.Dock="Top">
                 <Button x:Name="CancelButton" DockPanel.Dock="Right" Content="取消下载" IsEnabled="False"
                         Visibility="Collapsed" Click="Cancel_Click" VerticalAlignment="Center" Margin="12,0,0,0"/>
-                <TextBlock x:Name="StatusText" Foreground="#666666" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                <TextBlock x:Name="StatusText" Foreground="{DynamicResource ThemeTextSecondaryBrush}" VerticalAlignment="Center" TextWrapping="Wrap"/>
             </DockPanel>
         </DockPanel>
     </ScrollViewer>

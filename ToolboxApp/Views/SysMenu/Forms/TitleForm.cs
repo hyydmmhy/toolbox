@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows.Forms;
 using System.Drawing;
 
@@ -22,6 +22,7 @@ namespace SysMenu.Forms
         {
             InitializeComponent();
             InitializeControls(manager);
+            ToolboxApp.Utils.WinFormsTheme.Apply(this);
         }
 
         protected override void OnLoad(EventArgs e)
