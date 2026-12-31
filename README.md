@@ -126,6 +126,23 @@ ToolboxApp/
 - [SysMenuExtender](https://github.com/andrewsabin/SysMenuExtender)（GPL-3.0，代码位于 `ToolboxApp/Views/SysMenu/`）
 - [OpenArk](https://github.com/BlackINT3/OpenArk)（实用工具页参考）
 
+## 支持与打赏
+
+如果这个工具箱帮到了你，欢迎扫码请作者喝杯咖啡，支持项目后续维护与更新。
+
+<table>
+  <tr>
+    <td align="center" width="240">
+      <img src="screenshots/donate-wechat.png" height="280" alt="微信支付"/><br/>
+      <sub>微信支付</sub>
+    </td>
+    <td align="center" width="240">
+      <img src="screenshots/donate-alipay.jpg" height="280" alt="支付宝"/><br/>
+      <sub>支付宝</sub>
+    </td>
+  </tr>
+</table>
+
 ## License
 
 本项目代码以 [MIT License](LICENSE) 授权发布。第三方组件和按需下载的工具适用各自的许可。
