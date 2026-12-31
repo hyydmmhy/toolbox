@@ -13,7 +13,7 @@
 
         <TextBlock Grid.Row="0" Text="cURL 命令（支持 bash / cmd 格式，可多行）" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,0,0,4"/>
         <TextBox Grid.Row="1" x:Name="TxtCommand" AcceptsReturn="True" AcceptsTab="True"
-                 TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                  FontFamily="Consolas" MinHeight="120"/>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,8">
@@ -31,8 +31,8 @@
 
         <TextBlock Grid.Row="3" Text="响应" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Margin="0,4,0,4"/>
         <TextBox Grid.Row="4" x:Name="TxtResponse" IsReadOnly="True"
-                 AcceptsReturn="True" TextWrapping="NoWrap"
-                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                 AcceptsReturn="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                  FontFamily="Consolas" MinHeight="120"/>
     </Grid>
 </UserControl>

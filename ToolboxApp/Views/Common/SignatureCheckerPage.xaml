@@ -50,11 +50,10 @@
                 </ContextMenu>
             </DataGrid.ContextMenu>
             <DataGrid.Columns>
-                <DataGridTextColumn Header="文件名" Binding="{Binding FileName}" Width="2*"/>
+                <DataGridTextColumn Header="文件名" Binding="{Binding FileName}" Width="3.25*"/>
                 <DataGridTextColumn Header="签名" Binding="{Binding Signature}" Width="*"/>
-                <DataGridTextColumn Header="签名者" Binding="{Binding Signer}" Width="2.5*"/>
+                <DataGridTextColumn Header="签名者" Binding="{Binding Signer}" Width="3.75*"/>
                 <DataGridTextColumn Header="签名时间" Binding="{Binding SignDate}" Width="2*"/>
-                <DataGridTextColumn Header="文件路径" Binding="{Binding FilePath}" Width="2.5*"/>
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>

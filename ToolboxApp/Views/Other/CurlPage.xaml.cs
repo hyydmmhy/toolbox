@@ -90,10 +90,53 @@ namespace ToolboxApp.Views.Other
                 return;
             }
 
-            // 组装输出
+            // 组装输出：解码、格式化放到后台线程；超大响应只展示前段，
+            // 否则巨量文本塞进 TextBox 后每次切页重排都会卡住 UI。
             bool formatOn = ChkFormat.IsChecked == true;
             bool isText = CurlExecutor.IsTextContentType(result.ContentType);
 
+            LblStatus.Text = "正在整理响应...";
+            string displayText;
+            bool truncated;
+            try
+            {
+                var built = await Task.Run(() => BuildDisplayText(parsed, result, formatOn, isText));
+                displayText = built.Text;
+                truncated = built.Truncated;
+            }
+            catch (Exception ex)
+            {
+                LblStatus.Text = "失败";
+                TxtResponse.Text = "整理响应失败: " + ex.Message;
+                return;
+            }
+
+            TxtResponse.Text = displayText;
+            if (result.ResponseBody != null && result.ResponseBody.Length > 0)
+            {
+                _lastBinaryBody = result.ResponseBody;
+                _lastBinaryCtype = result.ContentType;
+                BtnSaveBody.IsEnabled = true;
+            }
+            else
+            {
+                _lastBinaryBody = null;
+                _lastBinaryCtype = null;
+                BtnSaveBody.IsEnabled = false;
+            }
+            LblStatus.Text = truncated
+                ? $"完成 ({result.ElapsedMs}ms)，内容过大已截断显示"
+                : $"完成 ({result.ElapsedMs}ms)";
+        }
+
+        // 显示到 TextBox 的最大字符数，避免超大文本导致切页重排卡顿。
+        private const int MaxDisplayChars = 100_000;
+        // 超过该长度不再尝试 JSON 格式化，避免长时间解析。
+        private const int MaxFormatChars = 2_000_000;
+
+        private static (string Text, bool Truncated) BuildDisplayText(
+            CurlParser.Parsed parsed, CurlExecutor.Result result, bool formatOn, bool isText)
+        {
             var sb = new StringBuilder();
             sb.Append("> ").Append(parsed.Method).Append(' ').AppendLine(parsed.Url);
 
@@ -121,24 +164,29 @@ namespace ToolboxApp.Views.Other
                 body = (result.ResponseBody?.Length > 0)
                     ? DecodeAsText(result.ResponseBody, result.ContentType)
                     : "";
-                if (formatOn)
+                bool canFormat = body.Length <= MaxFormatChars;
+                if (formatOn && canFormat)
                 {
                     sb.AppendLine("响应（格式化）：");
                 }
-                body = TryFormatJson(body, formatOn);
+                else if (formatOn)
+                {
+                    sb.AppendLine("响应（内容过大，已跳过格式化）：");
+                }
+                body = TryFormatJson(body, formatOn && canFormat);
             }
             else
             {
                 int size = result.ResponseBody?.Length ?? 0;
                 body = $"[二进制响应内容已省略：Content-Type={result.ContentType ?? "unknown"}，大小={size} 字节]";
-                _lastBinaryBody = result.ResponseBody;
-                _lastBinaryCtype = result.ContentType;
-                BtnSaveBody.IsEnabled = size > 0;
             }
             sb.Append(body);
 
-            TxtResponse.Text = sb.ToString();
-            LblStatus.Text = $"完成 ({result.ElapsedMs}ms)";
+            string text = sb.ToString();
+            if (text.Length <= MaxDisplayChars) return (text, false);
+            int total = text.Length;
+            return (text.Substring(0, MaxDisplayChars)
+                + $"\r\n\r\n……（内容过大，仅显示前 {MaxDisplayChars:N0} 字符，全文共 {total:N0} 字符；完整内容可点击「保存响应为文件」保存）", true);
         }
 
         private static string TryFormatJson(string s, bool enable)
@@ -242,6 +290,10 @@ namespace ToolboxApp.Views.Other
             if (c.StartsWith("application/octet-stream")) return ".bin";
             if (c.StartsWith("audio/mpeg")) return ".mp3";
             if (c.StartsWith("video/mp4")) return ".mp4";
+            if (c.Contains("json")) return ".json";
+            if (c.Contains("xml")) return ".xml";
+            if (c.StartsWith("text/") || c.StartsWith("application/javascript") ||
+                c.StartsWith("application/x-www-form-urlencoded")) return ".txt";
             return ".bin";
         }
     }
