@@ -554,6 +554,7 @@ namespace ToolboxApp
                 ("日历计算", () => new Views.Other.CalendarPage()),
                 ("内存优化", () => new Views.Other.MemoryOptimizePage()),
                 ("软件图标删除", () => new Views.Other.IconNamespacePage()),
+                ("文件解锁", () => new Views.Other.FileLockPage()),
                 ("系统工具", () => new Views.SysTools.SystemToolsPage()),
                 ("右键管理", () => new Views.SysTools.ShellContextMenuPage()),
                 ("开发依赖", () => new Views.SysTools.DevelopmentDependenciesPage()),

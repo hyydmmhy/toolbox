@@ -1,0 +1,52 @@
+<UserControl x:Class="ToolboxApp.Views.Other.FileLockPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:common="clr-namespace:ToolboxApp.Views.Common">
+    <UserControl.Resources>
+        <common:NotEmptyConverter x:Key="NotEmptyConverter"/>
+    </UserControl.Resources>
+    <DockPanel Margin="16" Background="Transparent" PreviewKeyDown="Root_PreviewKeyDown">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <TextBlock Foreground="{DynamicResource ThemeTextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,8"
+                       Text="查看文件或目录被哪些进程占用，并结束占用进程（基于 Windows Restart Manager）。在资源管理器复制文件 / 目录后在本页按 Ctrl+V 即可填入并查询，也可以点浏览按钮选择；按回车查询。解锁并删除：先直接删除；被占用时先把文件改名（原文件名立即释放）并安排重启后删除；改名失败再结束可结束的占用进程重试。服务占用需在服务管理器中停止对应服务。"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <TextBox x:Name="PathBox" Width="400" MaxWidth="400" VerticalContentAlignment="Center"
+                         KeyDown="PathBox_KeyDown" ToolTip="输入或粘贴（Ctrl+V）文件 / 目录路径，回车查询"/>
+                <Button Content="浏览文件..." Padding="8,4" Margin="8,0,0,0" Click="BrowseFileBtn_Click"/>
+                <Button Content="浏览目录..." Padding="8,4" Margin="8,0,0,0" Click="BrowseFolderBtn_Click"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <Button x:Name="ScanBtn" Content="查看占用" Padding="12,6" Click="ScanBtn_Click"/>
+                <Button x:Name="KillSelectedBtn" Content="结束选中进程" Padding="12,6" Margin="8,0,0,0"
+                        Click="KillSelectedBtn_Click" IsEnabled="False"/>
+                <Button x:Name="KillAllBtn" Content="结束全部占用进程" Padding="12,6" Margin="8,0,0,0"
+                        Click="KillAllBtn_Click" IsEnabled="False"/>
+                <Button x:Name="DeleteBtn" Content="解锁并删除" Padding="12,6" Margin="8,0,0,0"
+                        Click="UnlockDeleteBtn_Click"
+                        ToolTip="针对单个文件：直接删除；被占用时改名并安排重启后删除；必要时结束占用进程"/>
+            </StackPanel>
+            <Label x:Name="StatusLabel" Foreground="{DynamicResource ThemeTextSecondaryBrush}" Padding="0"/>
+        </StackPanel>
+
+        <DataGrid x:Name="ResultGrid" SelectionChanged="ResultGrid_SelectionChanged">
+            <DataGrid.CellStyle>
+                <Style TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}">
+                    <Setter Property="ToolTipService.IsEnabled" Value="False"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Content.Text, Converter={StaticResource NotEmptyConverter}}" Value="True">
+                            <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=Content.Text}"/>
+                            <Setter Property="ToolTipService.IsEnabled" Value="True"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.CellStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="进程名" Binding="{Binding ProcessName}" Width="1.6*"/>
+                <DataGridTextColumn Header="PID" Binding="{Binding Pid}" Width="0.7*" SortMemberPath="Pid"/>
+                <DataGridTextColumn Header="类型" Binding="{Binding Kind}" Width="1.1*"/>
+                <DataGridTextColumn Header="启动时间" Binding="{Binding StartTime}" Width="1.5*"/>
+                <DataGridTextColumn Header="程序路径" Binding="{Binding Detail}" Width="3*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>
